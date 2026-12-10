@@ -18,7 +18,7 @@
 | ASML client enablement | Qualitative | `Delivered TOI and technical advisory to client-side engineering teams.` |
 | BTSE defect discovery | Sanitized | `Identified and escalated three high-severity financial-logic defects across trading, referral-commission, and conversion flows.` |
 | BTSE platform scale | No undated number | `Worked on a high-volume centralized crypto exchange.` |
-| European collaboration | Allowed within the confirmed schedule | `Available for remote collaboration on weekdays from 09:00 to 24:00 Taiwan time, including 4+ hours of European overlap.` |
+| Working hours and regions | Updated 2026-10-26: flexible hours | `Based in Taiwan (UTC+8), fully remote, flexible hours; open to Americas, EMEA, APAC.` |
 
 ## Prohibited transformations
 
