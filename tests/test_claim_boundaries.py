@@ -14,10 +14,13 @@ def test_btse_case_separates_authored_cases_from_wallet_usage():
     assert 'TestRail for Wallet, Referral and Affiliate, and Convert' not in text
 
 
-def test_resume_preserves_case_ownership_and_unresolved_outcome():
+def test_resume_preserves_case_ownership_and_makes_no_fix_claim():
     text = (ROOT / 'PUBLIC_QA_PRODUCT_QUALITY_RESUME.md').read_text(encoding='utf-8')
     assert 'used TestRail for Wallet cases' in text
-    assert 'remained open when I left' in text
+    assert 'acknowledged and escalated for priority handling' in text
+    # The resume no longer states the defects stayed open (user decision 2026-12-11);
+    # it must still never say they were fixed. The BTSE case page keeps the outcome.
+    assert not re.search(r'defects?\b[^\n.]*\b(fixed|resolved|closed)\b', text, re.I)
     assert 'first-month SEG-to-L2 missing-info returns' in text
     assert 'manager-shared figures' in text
     assert not re.search(r'Authored[^\n]*, Wallet test cases', text)

@@ -59,7 +59,7 @@ Sep 2024–Nov 2024 | Taipei, Taiwan | On-site · [Full Case Study](https://sany
 - **High-Severity Financial Defect Discovery:** Reproduced, documented, and escalated **three high-severity financial-logic defects** for engineering prioritization across trading (Futures/Spot), referral commission, and conversion flows.
 - **Test Case Design & Onboarding Documentation:** Authored **30–50 Referral/Affiliate test cases in TestRail** (first review completed before departure) and **~20 Convert test cases and study scenarios in the internal Wiki**; used TestRail for Wallet cases and wrote newcomer onboarding study notes and defect investigation pages in the internal Wiki.
 
-All three defects were acknowledged and escalated for priority handling, and remained open when I left.
+All three defects were acknowledged and escalated for priority handling.
 
 ### Zealogics / ASML | Project Leader / Senior Automation Test Engineer
 
