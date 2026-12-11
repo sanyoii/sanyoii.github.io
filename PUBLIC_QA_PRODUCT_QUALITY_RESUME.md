@@ -8,7 +8,7 @@ Taiwan | UTC+8 | Fully Remote · Flexible Hours (Americas, EMEA, APAC) | [sanyoi
 
 ## Professional summary
 
-Senior QA Engineer who has worked across three industries: **Enterprise Security & Data Loss Prevention (DLP) (Trend Micro, nearly 13 years in QA and sustaining engineering)**, **Semiconductor Automation (Zealogics / ASML)**, and **FinTech / Crypto Exchange (BTSE)**, plus 4 years earlier in embedded firmware. Traced customer-site issues to root cause and carried recurring patterns into regression coverage; designed an unattended normal-path test execution lifecycle within the existing TestComplete architecture; and led six remote automation engineers at ASML. Two-time recipient of Trend Micro's **internal Yearly Best SEG (Sustain Engineering Group) Engineer** recognition (2019, 2021).
+Senior QA Engineer with 13+ years in software QA and sustaining engineering across three industries: **Enterprise Security & Data Loss Prevention (DLP) (Trend Micro, nearly 13 years)**, **Semiconductor Automation (Zealogics / ASML)**, and **FinTech / Crypto Exchange (BTSE)**, plus 4 years earlier in embedded firmware. Traced customer-site issues to root cause and carried recurring patterns into regression coverage; designed an unattended normal-path test execution lifecycle within the existing TestComplete architecture; and led six remote automation engineers at ASML. Two-time recipient of Trend Micro's **internal Yearly Best SEG (Sustain Engineering Group) Engineer** recognition (2019, 2021).
 
 ## Career highlights
 
