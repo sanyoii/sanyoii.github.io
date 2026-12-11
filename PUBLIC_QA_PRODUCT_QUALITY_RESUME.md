@@ -8,7 +8,7 @@ Taiwan | UTC+8 | Fully Remote · Flexible Hours (Americas, EMEA, APAC) | [sanyoi
 
 ## Professional summary
 
-Senior QA Engineer who has worked across three industries: **Enterprise Security & Data Loss Prevention (DLP) (Trend Micro, nearly 13 years in QA and sustaining engineering)**, **Semiconductor Automation (Zealogics / ASML)**, and **FinTech / Crypto Exchange (BTSE)**, plus 4 years earlier in embedded firmware. Traced customer-site issues to root cause and carried recurring patterns into regression coverage; designed an unattended normal-path test execution lifecycle within the existing TestComplete architecture; and led six remote automation engineers at ASML. Two-time recipient of Trend Micro's **internal Yearly Best SEG (Sustain Engineering Group) Engineer** recognition (2019, 2021).
+Senior QA Engineer with 13+ years in software QA and sustaining engineering across three industries: **Enterprise Security & Data Loss Prevention (DLP) (Trend Micro, nearly 13 years)**, **Semiconductor Automation (Zealogics / ASML)**, and **FinTech / Crypto Exchange (BTSE)**, plus 4 years earlier in embedded firmware. Traced customer-site issues to root cause and carried recurring patterns into regression coverage; designed an unattended normal-path test execution lifecycle within the existing TestComplete architecture; and led six remote automation engineers at ASML. Two-time recipient of Trend Micro's **internal Yearly Best SEG (Sustain Engineering Group) Engineer** recognition (2019, 2021).
 
 ## Career highlights
 
@@ -59,7 +59,7 @@ Sep 2024–Nov 2024 | Taipei, Taiwan | On-site · [Full Case Study](https://sany
 - **High-Severity Financial Defect Discovery:** Reproduced, documented, and escalated **three high-severity financial-logic defects** for engineering prioritization across trading (Futures/Spot), referral commission, and conversion flows.
 - **Test Case Design & Onboarding Documentation:** Authored **30–50 Referral/Affiliate test cases in TestRail** (first review completed before departure) and **~20 Convert test cases and study scenarios in the internal Wiki**; used TestRail for Wallet cases and wrote newcomer onboarding study notes and defect investigation pages in the internal Wiki.
 
-All three defects were acknowledged and escalated for priority handling, and remained open when I left.
+All three defects were acknowledged and escalated for priority handling.
 
 ### Zealogics / ASML | Project Leader / Senior Automation Test Engineer
 
