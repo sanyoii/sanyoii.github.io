@@ -10,8 +10,8 @@
     "file": "test-status/_next/static/chunks/_site-DOj216n-.js",
     "name": "_site"
   },
-  "__status-lamp-Cl1mXZlF.js": {
-    "file": "test-status/_next/static/chunks/_status-lamp-Cl1mXZlF.js",
+  "__status-lamp-CLdvEFRJ.js": {
+    "file": "test-status/_next/static/chunks/_status-lamp-CLdvEFRJ.js",
     "name": "_status-lamp",
     "imports": [
       "__i18n-ZQmmk7BP.js",
@@ -34,7 +34,7 @@
     "name": "rolldown-runtime"
   },
   "app/_dashboard.tsx": {
-    "file": "test-status/_next/static/chunks/_dashboard-Cr32UZlJ.js",
+    "file": "test-status/_next/static/chunks/_dashboard--NAAnAsK.js",
     "name": "_dashboard",
     "src": "app/_dashboard.tsx",
     "isDynamicEntry": true,
@@ -42,20 +42,20 @@
       "_rolldown-runtime-DhMrQH2X.js",
       "__i18n-ZQmmk7BP.js",
       "__site-DOj216n-.js",
-      "__status-lamp-Cl1mXZlF.js",
+      "__status-lamp-CLdvEFRJ.js",
       "_decision-actions-C49smU70.js",
       "_framework-BLiKpYxR.js"
     ]
   },
   "app/_decision-bar.tsx": {
-    "file": "test-status/_next/static/chunks/_decision-bar-DbrhRDtP.js",
+    "file": "test-status/_next/static/chunks/_decision-bar-B7qAfO-a.js",
     "name": "_decision-bar",
     "src": "app/_decision-bar.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-DhMrQH2X.js",
       "__i18n-ZQmmk7BP.js",
-      "__status-lamp-Cl1mXZlF.js",
+      "__status-lamp-CLdvEFRJ.js",
       "app/_view-time-approval.tsx",
       "_decision-actions-C49smU70.js",
       "_framework-BLiKpYxR.js"
@@ -83,19 +83,20 @@
     ]
   },
   "app/_shared-nav.tsx": {
-    "file": "test-status/_next/static/chunks/_shared-nav-OG1rB35J.js",
+    "file": "test-status/_next/static/chunks/_shared-nav-Cj7Jsoqj.js",
     "name": "_shared-nav",
     "src": "app/_shared-nav.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-DhMrQH2X.js",
       "__i18n-ZQmmk7BP.js",
+      "app/_language-toggle.tsx",
       "__site-DOj216n-.js",
       "_framework-BLiKpYxR.js"
     ]
   },
   "app/_view-time-approval.tsx": {
-    "file": "test-status/_next/static/chunks/_view-time-approval-fi9uLTl4.js",
+    "file": "test-status/_next/static/chunks/_view-time-approval-BAjforTV.js",
     "name": "_view-time-approval",
     "src": "app/_view-time-approval.tsx",
     "isDynamicEntry": true,
@@ -103,7 +104,7 @@
       "_rolldown-runtime-DhMrQH2X.js",
       "__i18n-ZQmmk7BP.js",
       "__site-DOj216n-.js",
-      "__status-lamp-Cl1mXZlF.js",
+      "__status-lamp-CLdvEFRJ.js",
       "_framework-BLiKpYxR.js"
     ]
   },
@@ -130,7 +131,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "test-status/_next/static/chunks/layout-segment-context-BCxmqVR5.js",
+    "file": "test-status/_next/static/chunks/layout-segment-context-BmkAvqm2.js",
     "name": "layout-segment-context",
     "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -141,7 +142,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "test-status/_next/static/chunks/index-DUDg7mN6.js",
+    "file": "test-status/_next/static/chunks/index-Do1O7jxW.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
