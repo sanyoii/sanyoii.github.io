@@ -7,7 +7,7 @@
 *上圖顯示最初的 smoke-test 範圍。目前的驗證記在下文，以及所連結的執行紀錄。*
 
 <p align="center">
-  <a href="https://sanyoii.github.io/"><strong>sanyoii.github.io</strong></a> ·
+  <a href="https://sanyoii.us.ci/"><strong>sanyoii.us.ci</strong></a> ·
   <a href="TESTPLAN.md">測試計畫</a> ·
   <a href="README.md">English</a> ·
   <a href="https://github.com/sanyoii/sanyoii.github.io/actions/workflows/pages.yml"><img src="https://github.com/sanyoii/sanyoii.github.io/actions/workflows/pages.yml/badge.svg" alt="測試並部署 Pages"></a>

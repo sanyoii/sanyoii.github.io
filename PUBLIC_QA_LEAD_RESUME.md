@@ -4,7 +4,7 @@
 
 Taiwan | UTC+8 | Fully Remote · Flexible Hours (Americas, EMEA, APAC) | [sanyoii@gmail.com](mailto:sanyoii@gmail.com)
 
-[Portfolio](https://sanyoii.github.io/) | [LinkedIn](https://www.linkedin.com/in/williamlu5405) | [GitHub](https://github.com/sanyoii) | [Download 2-Page PDF Resume](https://sanyoii.github.io/assets/William-Lu-QA-Lead-Resume.pdf)
+[Portfolio](https://sanyoii.us.ci/) | [LinkedIn](https://www.linkedin.com/in/williamlu5405) | [GitHub](https://github.com/sanyoii) | [Download 2-Page PDF Resume](https://sanyoii.us.ci/assets/William-Lu-QA-Lead-Resume.pdf)
 
 ## Professional summary
 
@@ -53,7 +53,7 @@ Feb 2025–Present | Taiwan (UTC+8)
 
 ### Nogle (BTSE) | Senior QA Engineer
 
-Sep 2024–Nov 2024 | Taipei, Taiwan | On-site · [Full Case Study](https://sanyoii.github.io/btse-case.html)
+Sep 2024–Nov 2024 | Taipei, Taiwan | On-site · [Full Case Study](https://sanyoii.us.ci/btse-case.html)
 
 - **End-to-End Exchange Quality:** Executed manual, exploratory, functional, boundary, negative, and regression testing across **Wallet (deposit, withdrawal, blockchain confirmation), Referral/Affiliate, Spot, Futures, Convert, maker/taker fees, funding rate calculation/settlement, liquidation/partial liquidation, and Individual/Corporate KYC** on Web workflows across **Chrome, Edge, and Firefox**, validating UI state, REST APIs, **WebSocket** events (`executionReport`, `orderUpdate`, `outboundAccountPosition`, `positionUpdate`, `Balance Update`) via Browser DevTools, `TablePlus` SQL, and spreadsheet formula models.
 - **High-Severity Financial Defect Discovery:** Reproduced, documented, and escalated **three high-severity financial-logic defects** for engineering prioritization across trading (Futures/Spot), referral commission, and conversion flows.
@@ -63,7 +63,7 @@ All three defects were acknowledged and escalated for priority handling.
 
 ### Zealogics / ASML | Project Leader / Senior Automation Test Engineer
 
-May 2023–Apr 2024 | Fully Remote · [Full Case Study](https://sanyoii.github.io/asml-case.html)
+May 2023–Apr 2024 | Fully Remote · [Full Case Study](https://sanyoii.us.ci/asml-case.html)
 
 - **Remote Team Leadership:** Led **six Automation Engineers** in a fully remote ASML engagement: assigned tasks, reviewed test cases and the team's code, tracked risk, schedule, and tickets, and reported team status and training needs to ASML management.
 - **Team Progress & Performance Feedback:** Tracked weekly progress with custom Jira Filters/JQL, ran one-on-ones for blockers and support, and conducted each engineer's annual formal performance review, submitted to my direct manager.
@@ -73,7 +73,7 @@ May 2023–Apr 2024 | Fully Remote · [Full Case Study](https://sanyoii.github.i
 
 ### Trend Micro | Senior QA Engineer & Senior Customer Service Engineer
 
-Jul 2014–Jan 2023 | Taipei, Taiwan | On-site · [Incident & Beta Case Study](https://sanyoii.github.io/trend-support-case.html) · [DLP Compatibility & Perf. Case Study](https://sanyoii.github.io/dlp-case.html)
+Jul 2014–Jan 2023 | Taipei, Taiwan | On-site · [Incident & Beta Case Study](https://sanyoii.us.ci/trend-support-case.html) · [DLP Compatibility & Perf. Case Study](https://sanyoii.us.ci/dlp-case.html)
 
 - **QA & SEG Leadership:** Served as **QA Leader and SEG (Sustain Engineering Group) Leader** for the Data Loss Prevention (DLP) SDK and enterprise security products (`OfficeScan`, Worry-Free Business Security Services, InterScan Messaging Security Virtual Appliance), connecting system/performance QA with global customer-escalation RCA and hotfix validation.
 - **SEG Case Intake & Assignment:** As SEG Leader, checked each case for a clear problem description, reproduction steps, and required diagnostic information; returned incomplete cases to Level 2 (L2) support with specific collection requests; assigned complete cases by priority, complexity, and team workload; took part in interviewing candidates during the DLP period (self-reported).
@@ -102,20 +102,20 @@ Apr 2006–Apr 2010 | Taipei, Taiwan | On-site
 
 ## Selected case studies
 
-- [ASML Automation and Leadership](https://sanyoii.github.io/asml-case.html): test workflow design, leadership of six automation engineers, training, and technical handover.
-- [Trend Micro Incident, Beta, and Support](https://sanyoii.github.io/trend-support-case.html): proactive Chrome regression checks, SEG intake improvement, incident RCA, and external beta work.
+- [ASML Automation and Leadership](https://sanyoii.us.ci/asml-case.html): test workflow design, leadership of six automation engineers, training, and technical handover.
+- [Trend Micro Incident, Beta, and Support](https://sanyoii.us.ci/trend-support-case.html): proactive Chrome regression checks, SEG intake improvement, incident RCA, and external beta work.
 - [Trend Micro DLP Compatibility & Performance](dlp-case.html): proactive Chrome compatibility guard, supported-site scanning optimization, and SEG-led diagnostic guidance for L2.
-- [BTSE CEX Product Quality](https://sanyoii.github.io/btse-case.html): trading, referral commission, and conversion cases, with test methods and known outcomes.
+- [BTSE CEX Product Quality](https://sanyoii.us.ci/btse-case.html): trading, referral commission, and conversion cases, with test methods and known outcomes.
 
 The case studies describe my direct work without confidential customer or implementation details. Original employer records are no longer available for independent verification. The DLP case-return change comes from figures shared by my manager; resource reductions come from my recollection of the QA performance report. Baseline values and original reports are unavailable.
 
 ## Selected portfolio (personal practice, 2025–Present)
 
-- [QA Portfolio & Risk-Based QA Decision Desk](https://sanyoii.github.io/): bilingual work and employment evidence with static, runtime, responsive, and accessibility smoke checks.
+- [QA Portfolio & Risk-Based QA Decision Desk](https://sanyoii.us.ci/): bilingual work and employment evidence with static, runtime, responsive, and accessibility smoke checks.
 - [Public repository](https://github.com/sanyoii/sanyoii.github.io): source, tests, and publication evidence.
 - [CEX Market Data Quality Lab](https://github.com/sanyoii/cex-market-data-quality-lab): Python/pytest checks for REST snapshots, WebSocket sequencing, and order-book invariants. Public market data only; no accounts, orders, or funds. The repository records tested revisions and limitations.
-- [How I lead QA](https://sanyoii.github.io/how-i-lead-qa.html): people, process, quality, and stakeholder practices at ASML and Trend Micro, each linked to a published case section.
-- [Multi-Agent Quality Gate demo](https://sanyoii.github.io/quality-gate/): six roles review one release candidate in order across four synthetic data sets (not a real release or trading).
+- [How I lead QA](https://sanyoii.us.ci/how-i-lead-qa.html): people, process, quality, and stakeholder practices at ASML and Trend Micro, each linked to a published case section.
+- [Multi-Agent Quality Gate demo](https://sanyoii.us.ci/quality-gate/): six roles review one release candidate in order across four synthetic data sets (not a real release or trading).
 
 ## Education
 

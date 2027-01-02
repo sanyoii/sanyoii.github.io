@@ -105,7 +105,7 @@ def test_external_urls_are_allowlisted(repo_root):
             f"{filename}: {url}"
             for url in urls
             if not (
-                url.startswith("https://sanyoii.github.io/")
+                url.startswith("https://sanyoii.us.ci/")
                 or url.startswith("https://www.linkedin.com/")
                 or url.startswith("https://github.com/sanyoii")
                 or url == "http://www.w3.org/2000/svg"
@@ -168,24 +168,41 @@ def test_day20_public_evidence_is_cross_linked(repo_root):
     assert f'{base}{public_resume}' in (repo_root / 'resume.html').read_text(encoding='utf-8')
 
     resume = (repo_root / public_resume).read_text(encoding="utf-8")
-    assert "https://sanyoii.github.io/" in resume
+    assert "https://sanyoii.us.ci/" in resume
     assert f'{base}{public_resume}' not in resume
     assert "independent verification" in resume
     assert "Local release candidate" not in resume
     resume_case_pages = {
-        "BTSE_CEX_PRODUCT_QUALITY_CASE_STUDY.md": "https://sanyoii.github.io/btse-case.html",
-        "TREND_MICRO_INCIDENT_BETA_SUPPORT_CASE_STUDY.md": "https://sanyoii.github.io/trend-support-case.html",
-        "ASML_AUTOMATION_LEADERSHIP_CASE_STUDY.md": "https://sanyoii.github.io/asml-case.html",
+        "BTSE_CEX_PRODUCT_QUALITY_CASE_STUDY.md": "https://sanyoii.us.ci/btse-case.html",
+        "TREND_MICRO_INCIDENT_BETA_SUPPORT_CASE_STUDY.md": "https://sanyoii.us.ci/trend-support-case.html",
+        "ASML_AUTOMATION_LEADERSHIP_CASE_STUDY.md": "https://sanyoii.us.ci/asml-case.html",
     }
     for filename in case_studies:
         assert resume_case_pages[filename] in resume
         assert f'{base}{filename}' not in resume
         case_study = (repo_root / filename).read_text(encoding="utf-8")
-        assert "https://sanyoii.github.io/" in case_study
+        assert "https://sanyoii.us.ci/" in case_study
         assert f'{base}{public_resume}' in case_study
         assert "independent verification" in case_study
         assert "Local only" not in case_study
         assert "Do not publish or link" not in case_study
+
+
+def test_active_site_sources_use_canonical_custom_domain(repo_root):
+    for rel in (
+        "index.html",
+        "PUBLIC_QA_LEAD_RESUME.md",
+        "PUBLIC_QA_PRODUCT_QUALITY_RESUME.md",
+        "ASML_AUTOMATION_LEADERSHIP_CASE_STUDY.md",
+        "BTSE_CEX_PRODUCT_QUALITY_CASE_STUDY.md",
+        "TREND_MICRO_INCIDENT_BETA_SUPPORT_CASE_STUDY.md",
+        "scripts/templates/public-resume-print.html",
+        "scripts/templates/public-resume-print-qa-lead.html",
+        "README.md",
+        "README.zh-TW.md",
+    ):
+        text = (repo_root / rel).read_text(encoding="utf-8")
+        assert "https://sanyoii.github.io/" not in text, f"{rel} still references sanyoii.github.io"
 
 
 def test_public_resume_excludes_private_application_content(repo_root):

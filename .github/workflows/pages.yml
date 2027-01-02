@@ -87,7 +87,7 @@ jobs:
             --exclude '/README.zh-TW.md' \
             site/ public/
           python site/scripts/build_portfolio_pages.py \
-            --stamp-public public/index.html \
+            --stamp-public public \
             --date "$(git -C site log -1 --format=%cs)"
           node dashboard/scripts/prepare-pages-artifact.mjs \
             --source dashboard/dist/client \

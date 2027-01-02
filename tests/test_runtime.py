@@ -156,3 +156,43 @@ def test_404_page_is_noindexed_and_links_home(browser, site_url):
     assert robots is not None and "noindex" in robots.lower()
     assert page.locator('a[href="/"]').count() >= 1
     context.close()
+
+
+def test_theme_toggle_persists_and_respects_query_param(browser, site_url):
+    context, page = open_page(browser, site_url, {"width": 1440, "height": 900})
+
+    assert page.locator("html").get_attribute("data-theme") is None
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(12, 21, 27)"
+
+    page.locator("#themeBtn").click()
+    assert page.locator("html").get_attribute("data-theme") == "light"
+    assert page.locator("#themeBtn").get_attribute("aria-pressed") == "true"
+    assert page.evaluate("localStorage.getItem('wl-theme')") == "light"
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(246, 248, 247)"
+
+    page.reload(wait_until="networkidle")
+    assert page.locator("html").get_attribute("data-theme") == "light"
+
+    page.goto(f"{site_url}/?theme=dark", wait_until="networkidle")
+    assert page.locator("html").get_attribute("data-theme") is None
+    assert page.evaluate("localStorage.getItem('wl-theme')") == "dark"
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(12, 21, 27)"
+
+    page.goto(f"{site_url}/?theme=light", wait_until="networkidle")
+    assert page.locator("html").get_attribute("data-theme") == "light"
+    assert page.evaluate("localStorage.getItem('wl-theme')") == "light"
+    context.close()
+
+
+@pytest.mark.parametrize("width", [375, 768, 1440])
+def test_home_page_light_theme_has_no_horizontal_overflow(browser, site_url, width):
+    context, page = open_page(browser, site_url, {"width": width, "height": 900})
+    page.locator("#themeBtn").click()
+    dimensions = page.evaluate(
+        "() => ({"
+        "scrollWidth: document.documentElement.scrollWidth,"
+        "clientWidth: document.documentElement.clientWidth"
+        "})"
+    )
+    assert dimensions["scrollWidth"] == dimensions["clientWidth"]
+    context.close()

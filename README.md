@@ -7,7 +7,7 @@
 *The illustration above shows the original smoke-test scope. Current verification is recorded below and in the linked run receipt.*
 
 <p align="center">
-  <a href="https://sanyoii.github.io/"><strong>sanyoii.github.io</strong></a> ·
+  <a href="https://sanyoii.us.ci/"><strong>sanyoii.us.ci</strong></a> ·
   <a href="TESTPLAN.md">Test plan</a> ·
   <a href="README.zh-TW.md">繁體中文</a> ·
   <a href="https://github.com/sanyoii/sanyoii.github.io/actions/workflows/pages.yml"><img src="https://github.com/sanyoii/sanyoii.github.io/actions/workflows/pages.yml/badge.svg" alt="Test and deploy Pages"></a>
