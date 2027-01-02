@@ -2,7 +2,7 @@
 
 > Period: May 2010–Jan 2023
 > Roles: QA Engineer; Senior Customer Service Engineer; Senior QA Engineer & Senior Customer Service Engineer
-> Public navigation: [Portfolio](https://sanyoii.github.io/) | [Public QA resume](https://github.com/sanyoii/sanyoii.github.io/blob/main/PUBLIC_QA_PRODUCT_QUALITY_RESUME.md)
+> Public navigation: [Portfolio](https://sanyoii.us.ci/) | [Public QA resume](https://github.com/sanyoii/sanyoii.github.io/blob/main/PUBLIC_QA_PRODUCT_QUALITY_RESUME.md)
 
 > Source: Based on my direct work and recollection. Original employer records are no longer available for independent verification. Confidential details are omitted.
 

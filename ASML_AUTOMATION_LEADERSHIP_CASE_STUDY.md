@@ -3,7 +3,7 @@
 > Period: May 2023–Apr 2024
 > Role: Project Leader / Senior Automation Test Engineer, Zealogics／ASML engagement
 > Scope: HMI eP5 modules iCDU, MM Flow, and ADEL; fully remote distributed team
-> Public navigation: [Portfolio](https://sanyoii.github.io/) | [Public QA resume](https://github.com/sanyoii/sanyoii.github.io/blob/main/PUBLIC_QA_PRODUCT_QUALITY_RESUME.md)
+> Public navigation: [Portfolio](https://sanyoii.us.ci/) | [Public QA resume](https://github.com/sanyoii/sanyoii.github.io/blob/main/PUBLIC_QA_PRODUCT_QUALITY_RESUME.md)
 
 > Source: Based on my direct work and recollection. Original employer records are no longer available for independent verification. Confidential details are omitted.
 

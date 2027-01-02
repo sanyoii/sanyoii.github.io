@@ -6,6 +6,7 @@ Run with --check to detect stale output without writing any files.
 import argparse
 import hashlib
 from html import escape
+from html.parser import HTMLParser
 from importlib.metadata import version
 from pathlib import Path
 import re
@@ -20,6 +21,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[1]
 SITE_LAST_UPDATED = '2027-01-02'
 SYNCED_INNER_PAGES = ('how-i-lead-qa.html', 'dlp-case.html')
+SITE_BASE = 'https://sanyoii.us.ci/'
 SOURCE_BASE = 'https://github.com/sanyoii/sanyoii.github.io/blob/main/'
 PAGES = (
     ('BTSE_CEX_PRODUCT_QUALITY_CASE_STUDY.md', 'btse-case.html', '交易、佣金與兌換測試'),
@@ -29,9 +31,6 @@ PAGES = (
     ('PUBLIC_QA_LEAD_RESUME.md', 'resume-qa-lead.html', None),
 )
 LINKS = {SOURCE_BASE + source: output for source, output, _ in PAGES}
-LINKS['https://sanyoii.github.io/'] = 'index.html'
-LINKS['https://sanyoii.github.io/dlp-case.html'] = 'dlp-case.html'
-LINKS['https://sanyoii.github.io/assets/William-Lu-Public-QA-Resume.pdf'] = 'assets/William-Lu-Public-QA-Resume.pdf'
 
 EXPLORER_GROUPS = (
     ('Work cases (4)', '工作案例（4）', True, (
@@ -178,8 +177,122 @@ def replace_generated_block(html, marker_name, replacement):
     )
 
 
-def sync_inner_page(root, filename):
+class _TextExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+class _BilingualAttrCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.en = []
+        self.zh = []
+
+    def handle_starttag(self, tag, attrs):
+        attr_map = dict(attrs)
+        if 'data-en' in attr_map and attr_map['data-en']:
+            self.en.append(attr_map['data-en'])
+        if 'data-zh' in attr_map and attr_map['data-zh']:
+            self.zh.append(attr_map['data-zh'])
+
+
+def plain_text(html):
+    extractor = _TextExtractor()
+    extractor.feed(html)
+    return ' '.join(extractor.parts)
+
+
+def estimate_reading_minutes(text):
+    cjk = len(re.findall(r'[\u4e00-\u9fff\u3400-\u4dbf]', text))
+    latin = len(re.findall(r"[A-Za-z0-9]+(?:['\u2019-][A-Za-z0-9]+)*", text))
+    return max(1, round(cjk / 350.0 + latin / 200.0))
+
+
+class _SourceBodyExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.active = None
+        self.depth = 0
+        self.texts = {'en': [], 'zh': []}
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() != 'div':
+            return
+        if self.active is not None:
+            self.depth += 1
+            return
+        attr_map = dict(attrs)
+        classes = (attr_map.get('class') or '').split()
+        lang = attr_map.get('data-language')
+        if 'source-body' in classes and lang in self.texts:
+            self.active = lang
+            self.depth = 1
+
+    def handle_endtag(self, tag):
+        if tag.lower() == 'div' and self.active is not None:
+            self.depth -= 1
+            if self.depth == 0:
+                self.active = None
+
+    def handle_data(self, data):
+        if self.active is not None:
+            self.texts[self.active].append(data)
+
+
+def extract_synced_article_texts(html):
+    extractor = _SourceBodyExtractor()
+    extractor.feed(html)
+    en_body = ' '.join(extractor.texts['en']).strip()
+    zh_body = ' '.join(extractor.texts['zh']).strip()
+    if en_body and zh_body:
+        return en_body, zh_body
+    m = re.search(r'<article\b[^>]*>(.*?)</article>', html, re.DOTALL)
+    if not m:
+        raise ValueError('Expected an <article> element for reading-time calculation')
+    collector = _BilingualAttrCollector()
+    collector.feed(m.group(1))
+    return ' '.join(collector.en), ' '.join(collector.zh)
+
+
+def render_reading_meta(en_min, zh_min, date_str, source_url=None):
+    parts = [
+        f'<span class="reading-time" data-en="{en_min} min read" data-zh="約 {zh_min} 分鐘閱讀">{en_min} min read</span>',
+        '<span class="reading-sep" aria-hidden="true">·</span>',
+        f'<span class="reading-updated" data-en="Updated {date_str}" data-zh="更新 {date_str}">Updated {date_str}</span>',
+    ]
+    if source_url:
+        parts.extend([
+            '<span class="reading-sep" aria-hidden="true">·</span>',
+            f'<a class="source-link" href="{escape(source_url)}" data-en="Read source on GitHub ↗" data-zh="查看 GitHub 原文 ↗">Read source on GitHub ↗</a>',
+        ])
+    return '<div class="reading-meta">' + ''.join(parts) + '</div>'
+
+
+def stamp_inner_page_date(html, date_str):
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date_str):
+        raise ValueError(f'Invalid date format (expected YYYY-MM-DD): {date_str}')
+    pattern = re.compile(
+        r'<span class="reading-updated" data-en="Updated \d{4}-\d{2}-\d{2}" data-zh="更新 \d{4}-\d{2}-\d{2}">Updated \d{4}-\d{2}-\d{2}</span>'
+    )
+    updated, count = pattern.subn(
+        f'<span class="reading-updated" data-en="Updated {date_str}" data-zh="更新 {date_str}">Updated {date_str}</span>',
+        html,
+    )
+    if count != 1:
+        raise ValueError(f'Expected exactly one reading-updated span, found {count}')
+    return updated
+
+
+def sync_inner_page(root, filename, date_str=SITE_LAST_UPDATED):
     html = (root / filename).read_text(encoding='utf-8-sig')
+    en_text, zh_text = extract_synced_article_texts(html)
+    en_min = estimate_reading_minutes(en_text)
+    zh_min = estimate_reading_minutes(zh_text)
+    html = replace_generated_block(html, 'READING_META', render_reading_meta(en_min, zh_min, date_str))
     html = replace_generated_block(html, 'EXPLORER', render_explorer(filename))
     html = replace_generated_block(html, 'RELATED', render_related(filename))
     return html
@@ -256,7 +369,13 @@ def render_markdown(text, lang, case=False, preserve_lines=False):
             for child in token.children:
                 if child.type == 'link_open':
                     href = child.attrGet('href')
-                    child.attrSet('href', LINKS.get(href, href))
+                    if href == SITE_BASE:
+                        href = 'index.html'
+                    elif href and href.startswith(SITE_BASE):
+                        href = href[len(SITE_BASE):]
+                    else:
+                        href = LINKS.get(href, href)
+                    child.attrSet('href', href)
         if token.type == 'th_open':
             token.attrSet('scope', 'col')
     rendered = md.renderer.render(tokens, md.options, {})
@@ -267,12 +386,13 @@ def render_markdown(text, lang, case=False, preserve_lines=False):
     return rendered, toc
 
 
-def build_page(root, source, output, chinese_title):
+def build_page(root, source, output, chinese_title, date_str=SITE_LAST_UPDATED):
     raw = (root / source).read_text(encoding='utf-8-sig')
     title, metadata, bodies = split_source(raw, chinese_title is not None)
-    navs, articles = [], []
+    navs, articles, minutes = [], [], {}
     for lang, body in bodies.items():
         html, toc = render_markdown(body, lang, case=chinese_title is not None)
+        minutes[lang] = estimate_reading_minutes(plain_text(html))
         hidden = ' hidden' if lang == 'zh' else ''
         language = 'zh-Hant' if lang == 'zh' else 'en'
         links = ''.join(f'<li><a href="#{target}">{escape(label)}</a></li>' for target, label in toc)
@@ -295,6 +415,9 @@ def build_page(root, source, output, chinese_title):
         page_title, kind, kind_zh = 'QA Lead Resume', 'QA Lead resume', 'QA Lead resume'
     else:
         page_title, kind, kind_zh = 'Public QA Resume', 'Public QA resume', 'Public QA resume'
+    en_min = minutes['en']
+    zh_min = minutes.get('zh', en_min)
+    reading_meta = render_reading_meta(en_min, zh_min, date_str, SOURCE_BASE + source)
     return Template(template).substitute(
         title=escape(title), title_zh=escape(chinese_title or title),
         page_title=escape(page_title),
@@ -303,14 +426,14 @@ def build_page(root, source, output, chinese_title):
         bilingual='true' if chinese_title else 'false', toggle=toggle,
         provenance=meta_html, navigation='\n'.join(navs), content='\n'.join(articles),
         explorer=render_explorer(output), related=render_related(output),
-        source=escape(SOURCE_BASE + source), digest=digest.hexdigest(),
+        reading_meta=reading_meta, digest=digest.hexdigest(),
     )
 
 
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--check', action='store_true')
-    cli.add_argument('--stamp-public', metavar='PATH', help='Stamp an index.html copy in-place without rebuilding pages')
+    cli.add_argument('--stamp-public', metavar='PATH', help='Stamp an index.html copy or public directory in-place without rebuilding pages')
     cli.add_argument('--date', metavar='YYYY-MM-DD', help='Date string for --stamp-public (or optional override for default build)')
     args = cli.parse_args(argv)
     if args.stamp_public:
@@ -319,19 +442,32 @@ def main(argv=None):
             return 1
         target = Path(args.stamp_public)
         try:
-            html = target.read_text(encoding='utf-8-sig')
-            stamped = sync_index_dates(html, args.date)
-            target.write_bytes(stamped.encode('utf-8'))
+            if target.is_dir():
+                index_path = target / 'index.html'
+                html = index_path.read_text(encoding='utf-8-sig')
+                index_path.write_bytes(sync_index_dates(html, args.date).encode('utf-8'))
+                stamped_inner = 0
+                for name in [p[1] for p in PAGES] + list(SYNCED_INNER_PAGES):
+                    page_path = target / name
+                    if page_path.is_file():
+                        page_html = page_path.read_text(encoding='utf-8-sig')
+                        page_path.write_bytes(stamp_inner_page_date(page_html, args.date).encode('utf-8'))
+                        stamped_inner += 1
+                print(f'Stamped {target} (index.html + {stamped_inner} inner pages) with {args.date}')
+            else:
+                html = target.read_text(encoding='utf-8-sig')
+                stamped = sync_index_dates(html, args.date)
+                target.write_bytes(stamped.encode('utf-8'))
+                print(f'Stamped {target} with {args.date}')
         except (OSError, ValueError) as exc:
             print(f'Build failed: {exc}', file=sys.stderr)
             return 1
-        print(f'Stamped {target} with {args.date}')
         return 0
     # Complete all renders first: a bad source cannot partially refresh output.
     date_str = args.date or SITE_LAST_UPDATED
     try:
-        pages = [(output, build_page(ROOT, source, output, zh)) for source, output, zh in PAGES]
-        synced = [(name, sync_inner_page(ROOT, name)) for name in SYNCED_INNER_PAGES]
+        pages = [(output, build_page(ROOT, source, output, zh, date_str=date_str)) for source, output, zh in PAGES]
+        synced = [(name, sync_inner_page(ROOT, name, date_str=date_str)) for name in SYNCED_INNER_PAGES]
         index_html = (ROOT / 'index.html').read_text(encoding='utf-8-sig')
         synced.append(('index.html', sync_index_dates(index_html, date_str)))
     except (OSError, ValueError) as exc:

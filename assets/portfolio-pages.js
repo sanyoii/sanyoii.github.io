@@ -4,6 +4,27 @@
   contents.open = isDesktop;
   const explorer = document.querySelector('.explorer');
   if (explorer) explorer.open = isDesktop;
+  const themeBtn = document.getElementById('themeBtn');
+  function syncThemeLabel(lang) {
+    if (!themeBtn) return;
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    themeBtn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+    const label = lang === 'zh'
+      ? (isLight ? '切換為深色模式' : '切換為淺色模式')
+      : (isLight ? 'Switch to dark theme' : 'Switch to light theme');
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.setAttribute('title', label);
+  }
+  if (themeBtn) {
+    syncThemeLabel(document.documentElement.lang === 'zh-Hant' ? 'zh' : 'en');
+    themeBtn.addEventListener('click', () => {
+      const nextLight = document.documentElement.getAttribute('data-theme') !== 'light';
+      if (nextLight) document.documentElement.setAttribute('data-theme', 'light');
+      else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('wl-theme', nextLight ? 'light' : 'dark'); } catch (_) { /* Session-only toggle. */ }
+      syncThemeLabel(document.documentElement.lang === 'zh-Hant' ? 'zh' : 'en');
+    });
+  }
   const bilingual = document.documentElement.dataset.bilingual === 'true';
   if (!bilingual) return;
   const button = document.getElementById('langBtn');
@@ -22,6 +43,7 @@
     document.querySelector('meta[name="description"]').content = document.querySelector('h1').textContent + (lang === 'zh' ? ' — William Lu。本人貢獻、方法、結果與證據限制。' : ' — William Lu. My contribution, methods, outcomes, and evidence limits.');
     button.textContent = lang === 'zh' ? 'EN' : '中文';
     button.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切換為繁體中文');
+    syncThemeLabel(lang);
     // Preserve section position when switching from a deep-linked heading.
     const hash = location.hash.replace(/^#(?:en|zh)-section-/, `#${lang}-section-`);
     if (hash !== location.hash) history.replaceState(null, '', hash);

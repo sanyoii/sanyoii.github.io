@@ -143,6 +143,13 @@ def test_check_detects_source_drift_and_never_writes(tmp_path, monkeypatch):
     assert build.main(['--check']) == 1
     assert dlp_path.read_bytes() == dlp_tampered
     dlp_path.write_bytes(dlp_orig)
+    # Tampering with a synced reading-meta block triggers drift without writing files.
+    dlp_orig = dlp_path.read_bytes()
+    dlp_path.write_text(dlp_path.read_text(encoding='utf-8').replace('min read', '99 min read', 1), encoding='utf-8')
+    dlp_meta_tampered = dlp_path.read_bytes()
+    assert build.main(['--check']) == 1
+    assert dlp_path.read_bytes() == dlp_meta_tampered
+    dlp_path.write_bytes(dlp_orig)
     # Tampering with index.html updated date triggers drift without writing files.
     index_path = tmp_path / 'index.html'
     index_orig = index_path.read_bytes()
@@ -172,6 +179,17 @@ def test_stamp_public_updates_dates_in_copy(tmp_path):
     assert '© 2028 William Lu' in stamped
     assert 'Last updated 2028-05-19' in stamped
     assert '最後更新 2028-05-19' in stamped
+
+    pub = tmp_path / 'public'
+    pub.mkdir()
+    for name in ('index.html', 'asml-case.html', 'dlp-case.html', 'resume.html'):
+        shutil.copyfile(ROOT / name, pub / name)
+    assert build.main(['--stamp-public', str(pub), '--date', '2029-11-03']) == 0
+    assert '© 2029 William Lu' in (pub / 'index.html').read_text(encoding='utf-8')
+    for name in ('asml-case.html', 'dlp-case.html', 'resume.html'):
+        inner = (pub / name).read_text(encoding='utf-8')
+        assert 'Updated 2029-11-03' in inner
+        assert '更新 2029-11-03' in inner
 
 
 @pytest.mark.parametrize('source,output,zh', build.PAGES)
@@ -271,4 +289,63 @@ def test_english_resume_does_not_overwrite_chinese_preference(browser, site_url)
     assert page.locator('html').get_attribute('lang') == 'en'
     assert page.locator('#langBtn').count() == 0
     assert page.evaluate("localStorage.getItem('wl-lang')") == 'zh'
+    context.close()
+
+
+def test_reading_meta_renders_on_all_inner_pages(browser, site_url):
+    pages = [
+        ('asml-case.html', True),
+        ('btse-case.html', True),
+        ('trend-support-case.html', True),
+        ('dlp-case.html', True),
+        ('how-i-lead-qa.html', True),
+        ('resume.html', False),
+        ('resume-qa-lead.html', False),
+    ]
+    context = browser.new_context(viewport={'width': 1280, 'height': 900})
+    page = context.new_page()
+    for output, bilingual in pages:
+        page.goto(f'{site_url}/{output}', wait_until='networkidle')
+        rt = page.locator('.reading-meta .reading-time').inner_text()
+        ru = page.locator('.reading-meta .reading-updated').inner_text()
+        assert re.fullmatch(r'\d+ min read', rt), f'{output}: {rt}'
+        assert re.fullmatch(r'Updated \d{4}-\d{2}-\d{2}', ru), f'{output}: {ru}'
+        if bilingual:
+            page.locator('#langBtn').click()
+            rt_zh = page.locator('.reading-meta .reading-time').inner_text()
+            ru_zh = page.locator('.reading-meta .reading-updated').inner_text()
+            assert re.fullmatch(r'約 \d+ 分鐘閱讀', rt_zh), f'{output}: {rt_zh}'
+            assert re.fullmatch(r'更新 \d{4}-\d{2}-\d{2}', ru_zh), f'{output}: {ru_zh}'
+            page.locator('#langBtn').click()
+    context.close()
+
+
+def test_theme_persists_across_home_cases_and_english_resume(browser, site_url):
+    context = browser.new_context(viewport={'width': 1280, 'height': 900})
+    page = context.new_page()
+    page.goto(site_url, wait_until='networkidle')
+    page.locator('#langBtn').click()
+    page.locator('#themeBtn').click()
+    assert page.locator('html').get_attribute('lang') == 'zh-Hant'
+    assert page.locator('html').get_attribute('data-theme') == 'light'
+
+    page.goto(f'{site_url}/asml-case.html', wait_until='networkidle')
+    assert page.locator('html').get_attribute('lang') == 'zh-Hant'
+    assert page.locator('html').get_attribute('data-theme') == 'light'
+    assert page.evaluate('getComputedStyle(document.body).backgroundColor') == 'rgb(246, 248, 247)'
+
+    page.goto(f'{site_url}/resume.html', wait_until='networkidle')
+    assert page.locator('html').get_attribute('lang') == 'en'
+    assert page.locator('html').get_attribute('data-theme') == 'light'
+    assert page.evaluate("localStorage.getItem('wl-lang')") == 'zh'
+
+    page.locator('#themeBtn').click()
+    assert page.locator('html').get_attribute('data-theme') is None
+    page.reload(wait_until='networkidle')
+    assert page.locator('html').get_attribute('data-theme') is None
+    assert page.evaluate("localStorage.getItem('wl-lang')") == 'zh'
+
+    page.goto(site_url, wait_until='networkidle')
+    assert page.locator('html').get_attribute('lang') == 'zh-Hant'
+    assert page.locator('html').get_attribute('data-theme') is None
     context.close()

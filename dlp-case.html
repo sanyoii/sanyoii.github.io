@@ -24,7 +24,7 @@
     .flow li {
       border: 1px solid var(--rule);
       border-radius: 6px;
-      background: #122028;
+      background: var(--surface);
       padding: 14px 10px;
       text-align: center;
       position: relative;
@@ -52,7 +52,7 @@
     .compare > div {
       border: 1px solid var(--rule);
       border-radius: 8px;
-      background: #122028;
+      background: var(--surface);
       padding: 18px;
     }
     .compare p { margin: 0; color: var(--muted); }
@@ -75,7 +75,7 @@
       max-width: 72ch;
     }
     .scope {
-      background: #152329;
+      background: var(--surface-alt);
       border-left: 2px solid var(--accent);
       border-radius: 0 8px 8px 0;
       padding: 18px 20px;
@@ -131,19 +131,23 @@
       .flow li, .compare > div, .scope { background: white; }
     }
   </style>
+  <script>try{var qt=new URLSearchParams(location.search).get('theme'),t=(qt==='light'||qt==='dark')?qt:localStorage.getItem('wl-theme');if(qt==='light'||qt==='dark')localStorage.setItem('wl-theme',qt);if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
   <script src="assets/portfolio-pages.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to case content" data-zh="跳到主要內容">Skip to case content</a>
   <header class="topbar">
     <a class="brand" href="index.html">W/ <span>William Lu</span></a>
-    <div class="top-actions"><a href="index.html#evidence" data-en="All cases" data-zh="所有案例">All cases</a><button id="langBtn" type="button" aria-label="切換為繁體中文">中文</button></div>
+    <div class="top-actions"><a href="index.html#evidence" data-en="All cases" data-zh="所有案例">All cases</a><button id="themeBtn" class="theme-btn" type="button" aria-label="Switch to light theme" title="Switch to light theme" aria-pressed="false"><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><button id="langBtn" type="button" aria-label="切換為繁體中文">中文</button></div>
   </header>
   <main id="main">
     <header class="reading-header">
       <p class="eyebrow" data-en="Trend Micro · QA and SEG (Sustain Engineering Group) leadership · DLP SDK" data-zh="Trend Micro｜DLP SDK 測試與 SEG（Sustain Engineering Group）團隊工作">Trend Micro · QA and SEG (Sustain Engineering Group) leadership · DLP SDK</p>
       <h1 data-en="Keeping DLP usable as Chrome changes" data-zh="Chrome 相容性測試與 DLP 效能改善">Keeping DLP usable as Chrome changes</h1>
       <p class="intro" data-en="I built release monitoring, proposed a supported-site scanning design, and improved diagnostic guidance. Each addressed a different source of recurring work." data-zh="我用 Python 監測 Chrome 更新、提出依網站清單掃描的設計，也改善了 L2 蒐集診斷資料的指南。以下分別說明這三項工作。">I built release monitoring, proposed a supported-site scanning design, and improved diagnostic guidance. Each addressed a different source of recurring work.</p>
+      <!-- BEGIN:GENERATED:READING_META -->
+      <div class="reading-meta"><span class="reading-time" data-en="2 min read" data-zh="約 2 分鐘閱讀">2 min read</span><span class="reading-sep" aria-hidden="true">·</span><span class="reading-updated" data-en="Updated 2027-01-02" data-zh="更新 2027-01-02">Updated 2027-01-02</span></div>
+      <!-- END:GENERATED:READING_META -->
     </header>
     <div class="reading-layout">
       <aside class="reading-rail">
