@@ -15,9 +15,11 @@ import sys
 try:
     from markdown_it import MarkdownIt
 except ImportError:
-    raise SystemExit('Missing markdown-it-py in this Python environment. Use the existing host environment; no packages were installed.')
+    MarkdownIt = None
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE_LAST_UPDATED = '2027-01-02'
+SYNCED_INNER_PAGES = ('how-i-lead-qa.html', 'dlp-case.html')
 SOURCE_BASE = 'https://github.com/sanyoii/sanyoii.github.io/blob/main/'
 PAGES = (
     ('BTSE_CEX_PRODUCT_QUALITY_CASE_STUDY.md', 'btse-case.html', '交易、佣金與兌換測試'),
@@ -92,6 +94,22 @@ RELATED_LINKS = {
          'Unattended normal-path workflow design and remote leadership of six automation engineers.',
          '規劃無人值守測試流程並遠端帶領 6 位自動化工程師的案例。'),
     ),
+    'how-i-lead-qa.html': (
+        ('asml-case.html', 'Case study', '工作案例', 'ASML Automation Leadership', 'ASML 自動化測試帶隊',
+         'Unattended normal-path workflow design and remote leadership of six automation engineers.',
+         '規劃無人值守測試流程並遠端帶領 6 位自動化工程師的案例。'),
+        ('resume-qa-lead.html', 'Resume', '履歷', 'QA Lead resume', 'QA Lead 履歷',
+         'Concise English resume tailored for QA Lead and automation leadership roles.',
+         '針對 QA Lead 與自動化團隊帶領職缺整理的精簡英文履歷。'),
+    ),
+    'dlp-case.html': (
+        ('trend-support-case.html', 'Case study', '工作案例', 'Trend Micro Incident & Support', 'Trend Micro 客戶事件排查',
+         'Live remote escalation RCA, hotfix validation, and external beta support.',
+         '遠端即時事件排查（RCA）、hotfix 驗證與外部 Beta 支援案例。'),
+        ('how-i-lead-qa.html', 'Leadership matrix', '帶隊方式', 'How I lead QA', '我怎麼帶 QA 團隊',
+         'People, process, quality, and stakeholder practices across ASML and Trend Micro.',
+         '整理 ASML 與 Trend Micro 在人員、流程、品質與利害關係人上的做法。'),
+    ),
 }
 
 
@@ -142,7 +160,56 @@ def render_related(current_output):
     )
 
 
+def replace_generated_block(html, marker_name, replacement):
+    pattern = re.compile(
+        rf'([ \t]*)<!-- BEGIN:GENERATED:{re.escape(marker_name)} -->.*?<!-- END:GENERATED:{re.escape(marker_name)} -->',
+        re.DOTALL,
+    )
+    matches = list(pattern.finditer(html))
+    if len(matches) != 1:
+        raise ValueError(f'Expected exactly one {marker_name} marker pair')
+    return pattern.sub(
+        lambda m: (
+            f'{m.group(1)}<!-- BEGIN:GENERATED:{marker_name} -->\n'
+            f'{m.group(1)}{replacement}\n'
+            f'{m.group(1)}<!-- END:GENERATED:{marker_name} -->'
+        ),
+        html,
+    )
+
+
+def sync_inner_page(root, filename):
+    html = (root / filename).read_text(encoding='utf-8-sig')
+    html = replace_generated_block(html, 'EXPLORER', render_explorer(filename))
+    html = replace_generated_block(html, 'RELATED', render_related(filename))
+    return html
+
+
+def sync_index_dates(html, date_str):
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date_str):
+        raise ValueError(f'Invalid date format (expected YYYY-MM-DD): {date_str}')
+    year = date_str[:4]
+    html = replace_generated_block(
+        html,
+        'WORK_UPDATED',
+        f'<p class="work-updated fade" data-en="Last updated {date_str}" data-zh="最後更新 {date_str}">Last updated {date_str}</p>',
+    )
+    html = replace_generated_block(
+        html,
+        'FOOTER_YEAR',
+        f'<p>© {year} William Lu</p>',
+    )
+    html = replace_generated_block(
+        html,
+        'FOOTER_UPDATED',
+        f'<p data-en="Last updated {date_str}" data-zh="最後更新 {date_str}">Last updated {date_str}</p>',
+    )
+    return html
+
+
 def parser():
+    if MarkdownIt is None:
+        raise SystemExit('Missing markdown-it-py in this Python environment. Use the existing host environment; no packages were installed.')
     return MarkdownIt('commonmark', {'html': False, 'breaks': False}).enable('table')
 
 
@@ -243,26 +310,46 @@ def build_page(root, source, output, chinese_title):
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--check', action='store_true')
+    cli.add_argument('--stamp-public', metavar='PATH', help='Stamp an index.html copy in-place without rebuilding pages')
+    cli.add_argument('--date', metavar='YYYY-MM-DD', help='Date string for --stamp-public (or optional override for default build)')
     args = cli.parse_args(argv)
+    if args.stamp_public:
+        if not args.date:
+            print('Build failed: --stamp-public requires --date YYYY-MM-DD', file=sys.stderr)
+            return 1
+        target = Path(args.stamp_public)
+        try:
+            html = target.read_text(encoding='utf-8-sig')
+            stamped = sync_index_dates(html, args.date)
+            target.write_bytes(stamped.encode('utf-8'))
+        except (OSError, ValueError) as exc:
+            print(f'Build failed: {exc}', file=sys.stderr)
+            return 1
+        print(f'Stamped {target} with {args.date}')
+        return 0
     # Complete all renders first: a bad source cannot partially refresh output.
+    date_str = args.date or SITE_LAST_UPDATED
     try:
         pages = [(output, build_page(ROOT, source, output, zh)) for source, output, zh in PAGES]
+        synced = [(name, sync_inner_page(ROOT, name)) for name in SYNCED_INNER_PAGES]
+        index_html = (ROOT / 'index.html').read_text(encoding='utf-8-sig')
+        synced.append(('index.html', sync_index_dates(index_html, date_str)))
     except (OSError, ValueError) as exc:
         print(f'Build failed: {exc}', file=sys.stderr)
         return 1
+    outputs = pages + synced
     stale = []
-    for output, html in pages:
+    for output, html in outputs:
         path = ROOT / output
-        data = html.encode('utf-8')
         if args.check:
-            if not path.exists() or path.read_bytes() != data:
+            if not path.exists() or path.read_text(encoding='utf-8-sig') != html:
                 stale.append(output)
         else:
-            path.write_bytes(data)
+            path.write_bytes(html.encode('utf-8'))
     if stale:
         print('Stale or missing: ' + ', '.join(stale), file=sys.stderr)
         return 1
-    print(f'{"Checked" if args.check else "Built"} {len(pages)} portfolio pages')
+    print(f'{"Checked" if args.check else "Built"} {len(pages)} portfolio pages and synced {len(synced)} files')
     return 0
 
 

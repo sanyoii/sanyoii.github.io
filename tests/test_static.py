@@ -12,12 +12,51 @@ class HeadingCounter(HTMLParser):
             self.h1_count += 1
 
 
-def test_bilingual_text_and_alt_attributes_are_paired(repo_root):
-    for filename in ("index.html", "404.html", "dlp-case.html", "how-i-lead-qa.html"):
-        html = (repo_root / filename).read_text(encoding="utf-8")
+class BilingualAttrChecker(HTMLParser):
+    PAIRS = (
+        ("data-en", "data-zh"),
+        ("data-alt-en", "data-alt-zh"),
+        ("data-label-en", "data-label-zh"),
+    )
 
-        assert html.count("data-en=") == html.count("data-zh="), f"Unpaired data-en/data-zh in {filename}"
-        assert html.count("data-alt-en=") == html.count("data-alt-zh="), f"Unpaired data-alt-en/data-alt-zh in {filename}"
+    def __init__(self, filename):
+        super().__init__()
+        self.filename = filename
+        self.issues = []
+
+    def handle_starttag(self, tag, attrs):
+        attr_map = dict(attrs)
+        for en_key, zh_key in self.PAIRS:
+            has_en = en_key in attr_map
+            has_zh = zh_key in attr_map
+            if has_en != has_zh:
+                self.issues.append(f"{self.filename} <{tag}>: unpaired {en_key}/{zh_key}")
+            elif has_en:
+                if not (attr_map[en_key] or "").strip():
+                    self.issues.append(f"{self.filename} <{tag}>: empty {en_key}")
+                if not (attr_map[zh_key] or "").strip():
+                    self.issues.append(f"{self.filename} <{tag}>: empty {zh_key}")
+
+
+def test_bilingual_text_and_alt_attributes_are_paired(repo_root):
+    pages = (
+        "index.html",
+        "404.html",
+        "dlp-case.html",
+        "how-i-lead-qa.html",
+        "asml-case.html",
+        "btse-case.html",
+        "trend-support-case.html",
+        "resume.html",
+        "resume-qa-lead.html",
+    )
+    issues = []
+    for filename in pages:
+        html = (repo_root / filename).read_text(encoding="utf-8")
+        checker = BilingualAttrChecker(filename)
+        checker.feed(html)
+        issues.extend(checker.issues)
+    assert issues == []
 
 
 def test_personal_phone_number_is_not_published(repo_root):
