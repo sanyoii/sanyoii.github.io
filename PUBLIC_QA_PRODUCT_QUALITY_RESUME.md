@@ -8,11 +8,11 @@ Taiwan | UTC+8 | Fully Remote · Flexible Hours (Americas, EMEA, APAC) | [sanyoi
 
 ## Professional summary
 
-Senior QA Engineer with 13+ years in software QA and sustaining engineering across three industries: **Enterprise Security & Data Loss Prevention (DLP) (Trend Micro, nearly 13 years)**, **Semiconductor Automation (Zealogics / ASML)**, and **FinTech / Crypto Exchange (BTSE)**, plus 4 years earlier in embedded firmware. Troubleshot customer escalations via live remote sessions to trace root cause and carried recurring patterns into regression coverage; designed an unattended normal-path test execution lifecycle within the existing TestComplete architecture; and led six remote automation engineers at ASML. Two-time recipient of Trend Micro's **internal Yearly Best SEG (Sustain Engineering Group) Engineer** recognition (2019, 2021).
+Senior QA Engineer with 13+ years in software QA and sustaining engineering across three industries: **Enterprise Security & Data Loss Prevention (DLP) (Trend Micro, nearly 13 years)**, **Semiconductor Automation (Zealogics / ASML)**, and **FinTech / Crypto Exchange (BTSE)**, plus 4 years earlier in embedded firmware. Troubleshot customer escalations via live remote sessions to trace root cause and carried recurring patterns into regression coverage; designed an unattended normal-path test execution lifecycle within the existing TestComplete architecture; and led six remote Zealogics automation engineers supporting an ASML engagement. Two-time recipient of Trend Micro's **internal Yearly Best SEG (Sustain Engineering Group) Engineer** recognition (2019, 2021).
 
 ## Career highlights
 
-- **Led 6 Remote Automation Engineers @ASML:** designed the **unattended normal-path execution lifecycle** within the existing TestComplete architecture via Atlassian Bamboo.
+- **Led 6 Remote Automation Engineers (Zealogics / ASML):** designed the **unattended normal-path execution lifecycle** within the existing TestComplete architecture via Atlassian Bamboo.
 - **-20pp Escalation Returns @Trend Micro (manager-reported):** Initiated a diagnostic guide cutting first-month SEG-to-L2 missing-info returns by **20 percentage points** (per manager-shared figures; L2 = Level 2 support).
 - **3 High-Severity Financial Logic Defects @BTSE:** Reproduced, documented, and escalated across trading (Futures/Spot), referral commission, and conversion flows.
 - **2× Internal Best SEG Engineer @Trend Micro:** Received Trend Micro's **internal Yearly Best SEG Engineer** recognition in **2019 & 2021**.
