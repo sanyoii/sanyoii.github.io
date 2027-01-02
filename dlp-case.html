@@ -51,7 +51,7 @@
 (function(){
 const button=document.getElementById('langBtn');
 function apply(value){const zh=value==='zh';document.documentElement.lang=zh?'zh-Hant':'en';document.querySelectorAll('[data-en]').forEach(node=>{node.textContent=node.getAttribute(zh?'data-zh':'data-en');});document.title=zh?'William Lu — Chrome 相容性與 DLP 效能改善':'William Lu — DLP product decisions';button.textContent=zh?'中 / EN':'EN / 中';button.setAttribute('aria-label',zh?'Switch to English / 切換英文':'Switch to Chinese / 切換中文');document.querySelector('meta[name="description"]').content=zh?'Chrome 相容性測試、DLP 掃描範圍調整，以及客戶案件診斷指南。':'Chrome compatibility monitoring, supported-site scanning, and SEG (Sustain Engineering Group) intake improvements at Trend Micro.';}
-let saved;try{saved=localStorage.getItem('wl-lang');}catch{}apply(saved==='zh'?'zh':'en');button.addEventListener('click',()=>{const next=document.documentElement.lang==='en'?'zh':'en';apply(next);try{localStorage.setItem('wl-lang',next);}catch{}});
+const qLang=new URLSearchParams(location.search).get('lang');let saved;if(qLang==='zh'||qLang==='en'){saved=qLang;try{localStorage.setItem('wl-lang',qLang);}catch{}}else{try{saved=localStorage.getItem('wl-lang');}catch{}}apply(saved==='zh'?'zh':'en');button.addEventListener('click',()=>{const next=document.documentElement.lang==='en'?'zh':'en';apply(next);try{localStorage.setItem('wl-lang',next);}catch{}});
 })();
 </script>
 </body>

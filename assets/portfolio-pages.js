@@ -1,6 +1,9 @@
 (() => {
+  const isDesktop = window.matchMedia('(min-width: 901px)').matches;
   const contents = document.querySelector('.contents');
-  contents.open = window.matchMedia('(min-width: 901px)').matches;
+  contents.open = isDesktop;
+  const explorer = document.querySelector('.explorer');
+  if (explorer) explorer.open = isDesktop;
   const bilingual = document.documentElement.dataset.bilingual === 'true';
   if (!bilingual) return;
   const button = document.getElementById('langBtn');
@@ -24,9 +27,17 @@
     if (hash !== location.hash) history.replaceState(null, '', hash);
   }
   let language = 'en';
-  try { language = localStorage.getItem('wl-lang') === 'zh' ? 'zh' : 'en'; } catch (_) { /* English remains readable when storage is blocked. */ }
-  if (/^#zh-section-/.test(location.hash)) language = 'zh';
-  if (/^#en-section-/.test(location.hash)) language = 'en';
+  const qLang = new URLSearchParams(location.search).get('lang');
+  if (qLang === 'zh' || qLang === 'en') {
+    language = qLang;
+    try { localStorage.setItem('wl-lang', qLang); } catch (_) { /* Session-only toggle. */ }
+  } else if (/^#zh-section-/.test(location.hash)) {
+    language = 'zh';
+  } else if (/^#en-section-/.test(location.hash)) {
+    language = 'en';
+  } else {
+    try { language = localStorage.getItem('wl-lang') === 'zh' ? 'zh' : 'en'; } catch (_) { /* English remains readable when storage is blocked. */ }
+  }
   applyLanguage(language);
   button.addEventListener('click', () => {
     language = document.documentElement.lang === 'en' ? 'zh' : 'en';

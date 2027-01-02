@@ -756,7 +756,9 @@ h2.has-rule + .sec-sub { margin-top: 0; }
 
 <script>
   try {
-    var l = localStorage.getItem('wl-lang');
+    var q = new URLSearchParams(location.search).get('lang');
+    var l = (q === 'zh' || q === 'en') ? q : localStorage.getItem('wl-lang');
+    if (q === 'zh' || q === 'en') localStorage.setItem('wl-lang', q);
     document.documentElement.setAttribute('lang', l === 'zh' ? 'zh-Hant' : 'en');
   } catch (e) {}
 </script>
@@ -794,6 +796,64 @@ h2.has-rule + .sec-sub { margin-top: 0; }
     .who { display:inline-block;font-size:11px;font-weight:700;color:#0b1a22;background:var(--accent-strong);border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px; }
     @media(max-width:900px) { .hcases { grid-template-columns:1fr; } }
     @media(max-width:600px) { .lead-ban { padding:16px; } }
+
+    /* Wave 1: Dual resume split CTAs, role paths, core principles, advisory */
+    #advisory { scroll-margin-top: 100px; }
+    .btn-group { display:inline-flex;align-items:stretch; }
+    .btn-group .btn-group-main { border-radius:3px 0 0 14px;padding:13px 20px; }
+    .btn-group .btn-group-pdf { border-radius:0 14px 3px 0;border-left:0;padding:13px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--accent-strong);background:var(--accent-wash);display:inline-flex;align-items:center; }
+    .btn-group .btn-group-pdf:hover { background:rgba(145,181,165,0.16);border-color:var(--ink-faint); }
+    .role-paths { position:relative;margin-top:22px;padding-bottom:10px; }
+    .role-paths-kicker { margin:0 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint); }
+    .role-paths-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px; }
+    .role-path { background:#122028;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;min-width:0; }
+    .role-path--advisory { border-color:var(--accent-hair); }
+    .rp-h { margin:0 0 6px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.35; }
+    .rp-links { margin:0;font-size:12.5px;line-height:1.55;color:var(--ink-faint); }
+    .rp-links a { color:var(--accent-strong);text-decoration:none;text-underline-offset:3px;white-space:nowrap; }
+    .rp-links a:hover { text-decoration:underline; }
+    .rp-links a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+    .hcase .hc-t { font-size:13px;font-weight:600;color:var(--accent);margin:2px 0 10px; }
+    .hc-q { font-size:14px;line-height:1.55;color:var(--ink);background:rgba(145,181,165,0.06);border-left:2px solid var(--accent);border-radius:0 6px 6px 0;padding:7px 10px;margin:0 0 12px; }
+    .hc-pre { font-weight:600;color:var(--accent-strong);margin-right:3px; }
+    html[lang^="zh"] .hero .tagline { max-width:38em; }
+    html[lang^="zh"] .hero .avail { max-width:56em; }
+    html[lang^="zh"] .contact-line { max-width:22em;text-wrap:pretty; }
+    .principles { margin-top:24px;padding-top:20px;border-top:1px solid var(--rule); }
+    .principles-kicker { margin:0 0 14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint); }
+    .principles-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px; }
+    .principle { border-left:2px solid var(--accent);padding-left:14px;min-width:0; }
+    .principle h3 { margin:0 0 6px;font-size:15px;font-weight:600;color:var(--ink);line-height:1.35; }
+    .principle p { margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-dim); }
+    .work-updated { margin:-10px 0 22px;font-family:var(--mono);font-size:12px;color:var(--ink-faint); }
+    .advisory-eyebrow { margin:0 0 10px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent); }
+    .advisory-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px; }
+    .adv-card { background:#122028;border:1px solid var(--rule);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0; }
+    .adv-num { font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em; }
+    .adv-card h3 { margin:0;font-size:17px;line-height:1.35;color:var(--ink); }
+    .adv-card p { margin:0;font-size:14px;line-height:1.65;color:var(--ink-dim); }
+    .advisory-note { margin:0;padding:12px 16px;border-left:2px solid var(--accent);background:#122028;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--ink-dim); }
+    @media(max-width:860px) { .advisory-grid { grid-template-columns:1fr; } }
+    @media(max-width:760px) {
+      .role-paths { margin-top:12px;padding-bottom:0; }
+      .role-paths::after { content:"";position:absolute;right:0;top:22px;bottom:0;width:28px;pointer-events:none;background:linear-gradient(to right,transparent,#0c151b); }
+      .role-paths-kicker { margin-bottom:6px;font-size:10.5px; }
+      .role-paths-grid { display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x proximity;padding-bottom:4px;padding-right:20px;-webkit-overflow-scrolling:touch; }
+      .role-path { flex:0 0 268px;padding:9px 11px;scroll-snap-align:start; }
+      .rp-h { margin-bottom:3px;font-size:13px; }
+      .rp-links { font-size:12px;line-height:1.45; }
+      #evidence.sec-pad { padding-top:18px; }
+      #evidence h2.has-rule { margin-bottom:10px; }
+      #evidence .sec-sub { margin-bottom:14px;font-size:14px;line-height:1.5; }
+      .principles-grid { grid-template-columns:1fr;gap:16px; }
+    }
+    @media(max-width:620px) {
+      .ctas { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+      .ctas .btn-primary { grid-column:1 / -1; }
+      .ctas .btn-group { display:flex;min-width:0; }
+      .ctas .btn-group .btn-group-main { flex:1 1 auto;padding:11px 6px;font-size:13px;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis; }
+      .ctas .btn-group .btn-group-pdf { flex:0 0 auto;padding:11px 8px;font-size:12px; }
+    }
     </style></head>
 <body>
 
@@ -807,6 +867,7 @@ h2.has-rule + .sec-sub { margin-top: 0; }
         <a href="#evidence" data-en="Cases" data-zh="工作案例">Cases</a>
         <a href="how-i-lead-qa.html" data-en="How I lead QA" data-zh="帶隊方式">How I lead QA</a>
         <a href="#work" data-en="Projects" data-zh="個人專案">Projects</a>
+        <a href="#advisory" data-en="Advisory" data-zh="顧問諮詢">Advisory</a>
         <a href="#capabilities" data-en="Capabilities" data-zh="技能">Capabilities</a>
         <a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
       </div>
@@ -843,8 +904,43 @@ h2.has-rule + .sec-sub { margin-top: 0; }
 
   <div class="ctas fade">
     <a class="btn btn-primary" href="#evidence" data-en="Explore my QA cases" data-zh="查看工作案例">Explore my QA cases</a>
-    <a class="btn btn-ghost" href="resume.html" data-en="Read resume" data-zh="查看英文履歷">Read resume</a>
-    <a class="btn btn-ghost" href="assets/William-Lu-Public-QA-Resume.pdf" data-en="PDF resume" data-zh="PDF 履歷">PDF resume</a>
+    <span class="btn-group">
+      <a class="btn btn-ghost btn-group-main" href="resume-qa-lead.html" data-en="QA Lead resume" data-zh="QA Lead 履歷">QA Lead resume</a>
+      <a class="btn btn-ghost btn-group-pdf" href="assets/William-Lu-QA-Lead-Resume.pdf" aria-label="QA Lead resume PDF">PDF</a>
+    </span>
+    <span class="btn-group">
+      <a class="btn btn-ghost btn-group-main" href="resume.html" data-en="Senior QA resume" data-zh="資深 QA 履歷">Senior QA resume</a>
+      <a class="btn btn-ghost btn-group-pdf" href="assets/William-Lu-Public-QA-Resume.pdf" aria-label="Senior QA resume PDF">PDF</a>
+    </span>
+  </div>
+
+  <div class="role-paths fade" aria-label="Start by what you need">
+    <p class="role-paths-kicker" data-en="Start by what you need" data-zh="依你的需求快速進入">Start by what you need</p>
+    <div class="role-paths-grid">
+      <div class="role-path">
+        <p class="rp-h" data-en="Hiring a QA Lead?" data-zh="尋找 QA Lead？">Hiring a QA Lead?</p>
+        <p class="rp-links">
+          <a href="how-i-lead-qa.html" data-en="How I lead QA" data-zh="我怎麼帶 QA 團隊">How I lead QA</a> ·
+          <a href="asml-case.html" data-en="ASML case" data-zh="ASML 案例">ASML case</a> ·
+          <a href="resume-qa-lead.html" data-en="QA Lead resume" data-zh="QA Lead 履歷">QA Lead resume</a>
+        </p>
+      </div>
+      <div class="role-path">
+        <p class="rp-h" data-en="Hiring a Senior QA?" data-zh="尋找資深 QA？">Hiring a Senior QA?</p>
+        <p class="rp-links">
+          <a href="btse-case.html" data-en="BTSE case" data-zh="BTSE 案例">BTSE case</a> ·
+          <a href="#cex-lab" data-en="CEX Market Data Lab" data-zh="CEX 市場資料 Lab">CEX Market Data Lab</a> ·
+          <a href="test-status/" data-en="QA Decision Desk" data-zh="QA 決策儀表板">QA Decision Desk</a>
+        </p>
+      </div>
+      <div class="role-path role-path--advisory">
+        <p class="rp-h" data-en="Need a scoped QA audit?" data-zh="需要短期 QA 健檢或諮詢？">Need a scoped QA audit?</p>
+        <p class="rp-links">
+          <a href="#advisory" data-en="Advisory scope &amp; deliverables" data-zh="顧問諮詢範圍與交付">Advisory scope &amp; deliverables</a> ·
+          <a href="#quality-gate" data-en="Multi-Agent Quality Gate" data-zh="多 Agent 品質關卡">Multi-Agent Quality Gate</a>
+        </p>
+      </div>
+    </div>
   </div>
 
 </header>
@@ -856,8 +952,8 @@ h2.has-rule + .sec-sub { margin-top: 0; }
     <div class="wrap">
       <h2 class="fade has-rule" data-en="Selected cases" data-zh="工作案例">Selected cases</h2>
       <p class="sec-sub fade"
-         data-en="Choose a case for the role you are hiring: automation leadership, customer-site root-cause analysis, or exchange product quality. Each case explains my contribution and the result."
-         data-zh="這些案例說明我負責的工作、處理方法與結果，也保留尚未解決的問題和資料限制。">Choose a case for the role you are hiring: automation leadership, customer-site root-cause analysis, or exchange product quality. Each case explains my contribution and the result.</p>
+         data-en="Choose a case for the role you are hiring: automation leadership, live remote customer root-cause analysis, or exchange product quality. Each case explains my contribution and the result."
+         data-zh="這些案例說明我負責的工作、處理方法與結果，也保留尚未解決的問題和資料限制。">Choose a case for the role you are hiring: automation leadership, live remote customer root-cause analysis, or exchange product quality. Each case explains my contribution and the result.</p>
 
 
       <div class="hcases">
@@ -865,29 +961,47 @@ h2.has-rule + .sec-sub { margin-top: 0; }
           <p class="hc-n" data-en="Case 1 · 2023–2024" data-zh="案例 1 · 2023–2024">Case 1 · 2023–2024</p>
           <h3>ASML / Zealogics</h3>
           <p class="hc-t" data-en="Automation planning and team leadership" data-zh="自動化測試規劃與團隊帶領">Automation planning and team leadership</p>
-          <p class="hc-t" data-en="An incomplete reset could leave the next engineer unable to start." data-zh="重置沒做完，下一位工程師可能無法開始。">An incomplete reset could leave the next engineer unable to start.</p>
-          <p class="hc-res"><b>6</b> <span data-en="automation engineers led across three ASML HMI modules" data-zh="位自動化工程師，負責 3 個 ASML HMI 模組">automation engineers led across three ASML HMI modules</span></p>
+          <p class="hc-q" data-en="An incomplete reset could leave the next engineer unable to start." data-zh="重置沒做完，下一位工程師可能無法開始。">An incomplete reset could leave the next engineer unable to start.</p>
+          <p class="hc-res"><span class="hc-pre" data-en="Led" data-zh="帶領">Led</span> <b>6</b> <span data-en="automation engineers across three ASML HMI modules" data-zh="位自動化工程師，負責 3 個 ASML HMI 模組">automation engineers across three ASML HMI modules</span></p>
           <p class="hc-b" data-en="Designed the setup-to-reset lifecycle within the existing TestComplete architecture so the normal workflow could run unattended; the team implemented most of the code. Implemented a portion of test cases as Python automation scripts within the TestComplete framework and reviewed the team's code." data-zh="沿用既有 TestComplete 架構，規劃從環境設定到重置的完整流程，讓正常流程能自動跑完；多數程式由團隊完成。親自以 Python 在 TestComplete 框架中將部分 test case 實作為自動化腳本，並審查團隊程式碼。">Designed the setup-to-reset lifecycle within the existing TestComplete architecture so the normal workflow could run unattended; the team implemented most of the code. Implemented a portion of test cases as Python automation scripts within the TestComplete framework and reviewed the team's code.</p>
           <p class="hc-l"><a href="asml-case.html" data-en="Read ASML case →" data-zh="閱讀 ASML 案例 →">Read ASML case →</a></p>
         </article>
         <article class="hcase fade" id="support-evidence">
           <p class="hc-n" data-en="Case 2 · 2010–2023" data-zh="案例 2 · 2010–2023">Case 2 · 2010–2023</p>
           <h3>Trend Micro</h3>
-          <p class="hc-t" data-en="Enterprise QA, customer-site RCA and hotfix validation" data-zh="企業產品 QA、客戶現場問題追查與 hotfix 驗證">Enterprise QA, customer-site RCA and hotfix validation</p>
-          <p class="hc-t" data-en="Customers used to tell us when Chrome broke the upload block. I wrote a script that emailed us first." data-zh="以前是客戶告訴我們 Chrome 更新弄壞了上傳攔截。我寫了一支腳本，改由它先寄信通知我們。">Customers used to tell us when Chrome broke the upload block. I wrote a script that emailed us first.</p>
+          <p class="hc-t" data-en="Enterprise QA, live remote customer RCA and hotfix validation" data-zh="企業產品 QA、客戶遠端排查（RCA）與 hotfix 驗證">Enterprise QA, live remote customer RCA and hotfix validation</p>
+          <p class="hc-q" data-en="Customers used to tell us when Chrome broke the upload block. I wrote a script that emailed us first." data-zh="以前是客戶告訴我們 Chrome 更新弄壞了上傳攔截。我寫了一支腳本，改由它先寄信通知我們。">Customers used to tell us when Chrome broke the upload block. I wrote a script that emailed us first.</p>
           <p class="hc-res"><b>−20pp</b> <span data-en="first-month SEG-to-L2 missing-info returns after the DLP diagnostic guide (manager-reported)" data-zh="DLP 診斷指南上線首月，SEG 因缺件退回 L2 的比例（主管提供數據）">first-month SEG-to-L2 missing-info returns after the DLP diagnostic guide (manager-reported)</span></p>
-          <p class="hc-b" data-en="As SEG Leader, checked escalation evidence and assigned cases by priority, complexity, and workload. Took part in interviewing candidates during the DLP period (self-reported). Traced customer-site escalations to root cause and carried recurring patterns into regression coverage. Received internal SEG awards in 2019 and 2021." data-zh="擔任 SEG Leader 時，確認案件資料是否完整，再依優先順序、難度與工作量分派。DLP 時期也參與過面試新人（本人自述）。從客戶現場問題追到根因，並把反覆出現的問題納入回歸測試範圍。2019、2021 年獲公司內部 SEG 年度獎項。">As SEG Leader, checked escalation evidence and assigned cases by priority, complexity, and workload. Took part in interviewing candidates during the DLP period (self-reported). Traced customer-site escalations to root cause and carried recurring patterns into regression coverage. Received internal SEG awards in 2019 and 2021.</p>
+          <p class="hc-b" data-en="As SEG Leader, checked escalation evidence and assigned cases by priority, complexity, and workload. Took part in interviewing candidates during the DLP period (self-reported). Debugged customer escalations via live remote sessions to trace root cause (plus on-site support during external Beta deployments) and carried recurring patterns into regression coverage. Received internal SEG awards in 2019 and 2021." data-zh="擔任 SEG Leader 時，確認案件資料是否完整，再依優先順序、難度與工作量分派。DLP 時期也參與過面試新人（本人自述）。透過遠端會議與連線即時排查客戶升級問題並追查根因（外部 Beta 階段亦曾赴客戶現場支援），再把反覆出現的問題納入回歸測試範圍。2019、2021 年獲公司內部 SEG 年度獎項。">As SEG Leader, checked escalation evidence and assigned cases by priority, complexity, and workload. Took part in interviewing candidates during the DLP period (self-reported). Debugged customer escalations via live remote sessions to trace root cause (plus on-site support during external Beta deployments) and carried recurring patterns into regression coverage. Received internal SEG awards in 2019 and 2021.</p>
           <p class="hc-l"><a href="trend-support-case.html" data-en="Incident and support case →" data-zh="客戶事件處理案例 →">Incident and support case →</a> <a href="dlp-case.html" data-en="DLP compatibility and performance →" data-zh="DLP 相容性與效能案例 →">DLP compatibility and performance →</a></p>
         </article>
         <article class="hcase fade" id="btse-evidence">
           <p class="hc-n" data-en="Case 3 · 2024" data-zh="案例 3 · 2024">Case 3 · 2024</p>
           <h3>BTSE (Nogle)</h3>
           <p class="hc-t" data-en="CEX product quality" data-zh="中心化交易所產品品質">CEX product quality</p>
-          <p class="hc-res"><b>3</b> <span data-en="high-severity defects escalated across trading, commission, and conversion" data-zh="個高嚴重度缺陷，涵蓋交易、佣金與兌換流程">high-severity defects escalated across trading, commission, and conversion</span></p>
+          <p class="hc-res"><span class="hc-pre" data-en="Found &amp; escalated" data-zh="找到">Found &amp; escalated</span> <b>3</b> <span data-en="high-severity defects across trading, commission, and conversion" data-zh="個高嚴重度缺陷（交易／佣金／兌換）">high-severity defects across trading, commission, and conversion</span></p>
           <p class="hc-b" data-en="Tested wallet, referral, spot, futures, convert, fees, funding, liquidation, and KYC. The case also records what remained unresolved when I left." data-zh="測試錢包、推薦佣金、現貨、期貨、兌換、手續費、資金費用、強制平倉與 KYC。案例也記錄離職時仍未解決的問題。">Tested wallet, referral, spot, futures, convert, fees, funding, liquidation, and KYC. The case also records what remained unresolved when I left.</p>
           <p class="hc-l"><a href="btse-case.html" data-en="Read BTSE case →" data-zh="閱讀 BTSE 案例 →">Read BTSE case →</a></p>
         </article>
       </div>
+
+      <section class="principles fade" aria-label="Core QA principles">
+        <p class="principles-kicker" data-en="How I approach QA" data-zh="我的 3 條 QA 工作原則">How I approach QA</p>
+        <div class="principles-grid">
+          <div class="principle">
+            <h3 data-en="Evidence before sign-off" data-zh="有證據才放行">Evidence before sign-off</h3>
+            <p data-en="A passing status only counts with the tested revision, explicit scope, and traceable evidence. Anything untested stays marked Unknown." data-zh="測試通過必須綁定受測版本、明確範圍與可查紀錄；沒測到的邊界直接標為 Unknown，不靠印象推定完成。">A passing status only counts with the tested revision, explicit scope, and traceable evidence. Anything untested stays marked Unknown.</p>
+          </div>
+          <div class="principle">
+            <h3 data-en="Catch failures before customers do" data-zh="比客戶更早發現問題">Catch failures before customers do</h3>
+            <p data-en="Recurring customer incidents belong in automated checks and intake rules, not repeated manual firefighting." data-zh="反覆出現的客戶端問題要沉澱成自動化偵測與收件規則，而不是每次靠人手動救火。">Recurring customer incidents belong in automated checks and intake rules, not repeated manual firefighting.</p>
+          </div>
+          <div class="principle">
+            <h3 data-en="Clear ownership and honest limits" data-zh="權責分明、不誇大成果">Clear ownership and honest limits</h3>
+            <p data-en="Every case separates my direct contribution from team outcomes and states what remained unresolved or outside scope." data-zh="每份案例都把個人貢獻與團隊成果分開寫，也如實保留未解決項目與驗證限制。">Every case separates my direct contribution from team outcomes and states what remained unresolved or outside scope.</p>
+          </div>
+        </div>
+      </section>
 
       <section class="lead-ban fade" id="how-i-lead-qa" aria-labelledby="how-i-lead-qa-h">
         <div class="lb-top">
@@ -1026,6 +1140,7 @@ h2.has-rule + .sec-sub { margin-top: 0; }
       <p class="sec-sub fade"
          data-en="I build tools around real constraints: traceable data, explicit guardrails, and workflows another person can verify."
          data-zh="這些作品包含程式、測試設計與執行紀錄，可查看各版本測了什麼，以及結果有哪些限制。">I build tools around real constraints: traceable data, explicit guardrails, and workflows another person can verify.</p>
+      <p class="work-updated fade" data-en="Last updated 2027-01-02" data-zh="最後更新 2027-01-02">Last updated 2027-01-02</p>
 
       <div class="bento">
 
@@ -1100,12 +1215,45 @@ h2.has-rule + .sec-sub { margin-top: 0; }
     </div>
   </section>
 
+  <!-- ============ ADVISORY ============ -->
+  <section class="sec-pad" id="advisory">
+    <div class="wrap">
+      <p class="advisory-eyebrow fade" data-en="Advisory &amp; consulting" data-zh="顧問與專案諮詢">Advisory &amp; consulting</p>
+      <h2 class="fade has-rule" data-en="Advisory &amp; scoped QA consulting" data-zh="顧問與短期 QA 專案諮詢">Advisory &amp; scoped QA consulting</h2>
+      <p class="sec-sub fade"
+         data-en="Alongside full-time remote QA / QA Lead roles, I take on short, clearly scoped engagements with concrete written deliverables."
+         data-zh="以全職遠端 QA／QA Lead 機會為主；在合作條件與時間允許下，亦承接範圍明確、交付具體的短期 QA 諮詢。">Alongside full-time remote QA / QA Lead roles, I take on short, clearly scoped engagements with concrete written deliverables.</p>
+
+      <div class="advisory-grid fade">
+        <article class="adv-card">
+          <span class="adv-num">01</span>
+          <h3 data-en="Release Quality Gate &amp; Evidence Review" data-zh="發布品質關卡與測試紀錄健檢">Release Quality Gate &amp; Evidence Review</h3>
+          <p data-en="Audit current release criteria, test reporting, and blind spots; deliver a prioritized gap list and ready-to-use exit-criteria checklist." data-zh="盤點現行上線標準、測試回報與漏測盲點，交付依風險排序的缺口清單與可直接套用的發布檢查表。">Audit current release criteria, test reporting, and blind spots; deliver a prioritized gap list and ready-to-use exit-criteria checklist.</p>
+        </article>
+        <article class="adv-card">
+          <span class="adv-num">02</span>
+          <h3 data-en="Test Automation Architecture &amp; Stabilization" data-zh="自動化測試架構與穩定性評估">Test Automation Architecture &amp; Stabilization</h3>
+          <p data-en="Review flaky suites, environment setup/reset workflows, and CI test boundaries; deliver a concrete stabilization plan without tool lock-in." data-zh="檢視不穩定測試套件、環境初始化／重置流程與 CI 邊界，交付不綁單一工具的穩定化改善方案。">Review flaky suites, environment setup/reset workflows, and CI test boundaries; deliver a concrete stabilization plan without tool lock-in.</p>
+        </article>
+        <article class="adv-card">
+          <span class="adv-num">03</span>
+          <h3 data-en="Escalation Triage &amp; RCA Intake Playbook" data-zh="客戶事件分流與 RCA 流程設計">Escalation Triage &amp; RCA Intake Playbook</h3>
+          <p data-en="Turn recurring support-to-engineering back-and-forth into diagnostic intake checklists and regression hooks." data-zh="把反覆退件的客服／工程跨部門問題排查，整理成可執行的診斷收件清單與回歸測試銜接規則。">Turn recurring support-to-engineering back-and-forth into diagnostic intake checklists and regression hooks.</p>
+        </article>
+      </div>
+
+      <p class="advisory-note fade"
+         data-en="Scoped engagements only; strict confidentiality and zero conflict with active employer boundaries."
+         data-zh="僅承接範圍明確之短期顧問或專案合作，嚴守保密與職務邊界。">Scoped engagements only; strict confidentiality and zero conflict with active employer boundaries.</p>
+    </div>
+  </section>
+
   <!-- ============ CONTACT ============ -->
   <section class="sec-pad" id="contact">
     <div class="wrap">
       <p class="contact-line fade"
-         data-en="Hiring for a QA or QA Lead role? Get in touch."
-         data-zh="徵求 QA 或 QA Lead 人才，歡迎與我聯絡。">Hiring for a QA or QA Lead role? Get in touch.</p>
+         data-en="Hiring for a QA / QA Lead role, or looking for scoped QA advisory? Get in touch."
+         data-zh="徵求全職 QA／QA Lead 人才，或有短期 QA 顧問諮詢需求，歡迎與我聯絡。">Hiring for a QA / QA Lead role, or looking for scoped QA advisory? Get in touch.</p>
 
       <div class="reach fade">
         <a class="reach-a" href="mailto:sanyoii@gmail.com">
@@ -1139,7 +1287,8 @@ h2.has-rule + .sec-sub { margin-top: 0; }
 
 <footer>
   <div class="wrap foot">
-    <p>© 2026 William Lu</p>
+    <p>© 2027 William Lu</p>
+    <p data-en="Last updated 2027-01-02" data-zh="最後更新 2027-01-02">Last updated 2027-01-02</p>
   </div>
 </footer>
 
@@ -1176,8 +1325,15 @@ h2.has-rule + .sec-sub { margin-top: 0; }
         key === 'en' ? 'Switch to Chinese / 切換為中文' : '切換為英文 / Switch to English');
     }
 
+    var qLang = null;
+    try { qLang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
     var saved;
-    try { saved = localStorage.getItem(STORE); } catch (e) { saved = null; }
+    if (qLang === 'zh' || qLang === 'en') {
+      saved = qLang;
+      try { localStorage.setItem(STORE, qLang); } catch (e) {}
+    } else {
+      try { saved = localStorage.getItem(STORE); } catch (e) { saved = null; }
+    }
     apply(saved === 'zh' ? 'zh' : 'en');
 
     btn.addEventListener('click', function () {
