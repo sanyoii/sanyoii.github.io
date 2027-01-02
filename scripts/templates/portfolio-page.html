@@ -22,16 +22,22 @@
       <a class="source-link" href="$source" data-en="Read source on GitHub ↗" data-zh="查看 GitHub 原文 ↗">Read source on GitHub ↗</a>
     </header>
     <div class="reading-layout">
-      <details class="contents">
-        <summary class="eyebrow" data-en="On this page" data-zh="本頁導覽">On this page</summary>
-        <nav aria-label="On this page" data-label-en="On this page" data-label-zh="本頁導覽">
-        $navigation
-        </nav>
-      </details>
-      <article>
-        $content
+      <aside class="reading-rail">
+        <details class="contents">
+          <summary class="eyebrow" data-en="On this page" data-zh="本頁導覽">On this page</summary>
+          <nav aria-label="On this page" data-label-en="On this page" data-label-zh="本頁導覽">
+          $navigation
+          </nav>
+        </details>
+        $explorer
+      </aside>
+      <div class="reading-main">
+        <article>
+          $content
 $provenance
-      </article>
+        </article>
+        $related
+      </div>
     </div>
   </main>
   <footer>

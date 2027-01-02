@@ -8,11 +8,11 @@ Taiwan | UTC+8 | Fully Remote · Flexible Hours (Americas, EMEA, APAC) | [sanyoi
 
 ## Professional summary
 
-Senior QA Engineer with 13+ years in software QA and sustaining engineering across three industries: **Enterprise Security & Data Loss Prevention (DLP) (Trend Micro, nearly 13 years)**, **Semiconductor Automation (Zealogics / ASML)**, and **FinTech / Crypto Exchange (BTSE)**, plus 4 years earlier in embedded firmware. Traced customer-site issues to root cause and carried recurring patterns into regression coverage; designed an unattended normal-path test execution lifecycle within the existing TestComplete architecture; and led six remote automation engineers at ASML. Two-time recipient of Trend Micro's **internal Yearly Best SEG (Sustain Engineering Group) Engineer** recognition (2019, 2021).
+Senior QA Engineer with 13+ years in software QA and sustaining engineering across three industries: **Enterprise Security & Data Loss Prevention (DLP) (Trend Micro, nearly 13 years)**, **Semiconductor Automation (Zealogics / ASML)**, and **FinTech / Crypto Exchange (BTSE)**, plus 4 years earlier in embedded firmware. Troubleshot customer escalations via live remote sessions to trace root cause and carried recurring patterns into regression coverage; designed an unattended normal-path test execution lifecycle within the existing TestComplete architecture; and led six remote Zealogics automation engineers supporting an ASML engagement. Two-time recipient of Trend Micro's **internal Yearly Best SEG (Sustain Engineering Group) Engineer** recognition (2019, 2021).
 
 ## Career highlights
 
-- **Led 6 Remote Automation Engineers @ASML:** designed the **unattended normal-path execution lifecycle** within the existing TestComplete architecture via Atlassian Bamboo.
+- **Led 6 Remote Automation Engineers (Zealogics / ASML):** designed the **unattended normal-path execution lifecycle** within the existing TestComplete architecture via Atlassian Bamboo.
 - **-20pp Escalation Returns @Trend Micro (manager-reported):** Initiated a diagnostic guide cutting first-month SEG-to-L2 missing-info returns by **20 percentage points** (per manager-shared figures; L2 = Level 2 support).
 - **3 High-Severity Financial Logic Defects @BTSE:** Reproduced, documented, and escalated across trading (Futures/Spot), referral commission, and conversion flows.
 - **2× Internal Best SEG Engineer @Trend Micro:** Received Trend Micro's **internal Yearly Best SEG Engineer** recognition in **2019 & 2021**.
@@ -33,7 +33,7 @@ Selenium, Robot Framework, TestComplete, TMSTAF, Jenkins, Atlassian Bamboo, Pyth
 
 ### Root-Cause Analysis, Troubleshooting & Environments
 
-Defect Triage, Customer-Site Issue Reproduction, Incident RCA, Hotfix Validation, Log and Dump Analysis (`WinDbg`, `ProcMon`, `Process Explorer`, `Windows Event Log`); TestRail, Jira (Filters / JQL), Confluence, GitHub, Bitbucket; VMware, VirtualBox, Hyper-V, Windows Server, Microsoft Azure
+Defect Triage, Customer Escalation Reproduction & Live Remote Debugging, Incident RCA, Hotfix Validation, Log and Dump Analysis (`WinDbg`, `ProcMon`, `Process Explorer`, `Windows Event Log`); TestRail, Jira (Filters / JQL), Confluence, GitHub, Bitbucket; VMware, VirtualBox, Hyper-V, Windows Server, Microsoft Azure
 
 ### Personal Practice (2025–Present)
 
@@ -75,7 +75,7 @@ May 2023–Apr 2024 | Fully Remote · [Full Case Study](https://sanyoii.github.i
 Jul 2014–Jan 2023 | Taipei, Taiwan | On-site · [Incident & Beta Case Study](https://sanyoii.github.io/trend-support-case.html) · [DLP Compatibility & Perf. Case Study](https://sanyoii.github.io/dlp-case.html)
 
 - **QA & SEG Leadership:** Served as **QA Leader and SEG (Sustain Engineering Group) Leader** for the Data Loss Prevention (DLP) SDK and enterprise security products (`OfficeScan`, Worry-Free Business Security Services, InterScan Messaging Security Virtual Appliance), connecting system/performance QA with global customer-escalation RCA and hotfix validation.
-- **Customer-Site Issue RCA to Regression Coverage:** Reproduced complex customer crashes/leaks across VMware, VirtualBox, Hyper-V, and Azure labs using `WinDbg`, `ProcMon`, and `Process Explorer` to trace them to root cause; validated hotfixes for target behavior and side effects; carried recurring incident patterns into regression coverage; automated regression suites (Python, Selenium, Robot Framework, TMSTAF, Jenkins).
+- **Customer Escalation RCA to Regression Coverage:** Debugged customer escalations via live remote sessions and reproduced complex customer crashes/leaks across VMware, VirtualBox, Hyper-V, and Azure labs using `WinDbg`, `ProcMon`, and `Process Explorer` to trace them to root cause; validated hotfixes for target behavior and side effects; carried recurring incident patterns into regression coverage; automated regression suites (Python, Selenium, Robot Framework, TMSTAF, Jenkins).
 - **Proactive Chrome Compatibility Automation:** Built Python monitoring via Google APIs (`googleapis.com`) to detect Chrome Beta and Stable releases, trigger browser updates and sensitive-file upload tests, and send email alerts when DLP failed to block an upload—catching browser breaks before customer reports.
 - **Performance Optimization (Supported-Site Scanning):** Proposed **supported-site scanning**, adopted and implemented by the team during a DLP refactor; based on my recollection of the QA performance test report, **CPU and memory usage each fell by at least 10%** relative to the previous design (unlisted sites were explicitly unsupported; users could test adding sites to a configuration file and report failures to Support for team assessment).
 - **Escalation Intake Standardization (-20pp Returns, manager-reported):** Initiated an issue-type-based DLP diagnostic guide; in its first month, **the share of cases SEG returned to Level 2 (L2) support for missing information fell by 20 percentage points** according to figures shared by my manager.

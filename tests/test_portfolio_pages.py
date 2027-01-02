@@ -114,31 +114,64 @@ def test_unsupported_source_fails_explicitly(bad):
 
 
 def test_check_detects_source_drift_and_never_writes(tmp_path, monkeypatch):
-    names = [p[0] for p in build.PAGES] + ['scripts/build_portfolio_pages.py', 'scripts/templates/portfolio-page.html', 'assets/portfolio-pages.css', 'assets/portfolio-pages.js']
+    synced_names = list(build.SYNCED_INNER_PAGES) + ['index.html']
+    names = [p[0] for p in build.PAGES] + synced_names + ['scripts/build_portfolio_pages.py', 'scripts/templates/portfolio-page.html', 'assets/portfolio-pages.css', 'assets/portfolio-pages.js']
     for name in names:
         target = tmp_path / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, target)
     monkeypatch.setattr(build, 'ROOT', tmp_path)
     assert build.main([]) == 0
-    before = {p[1]: (tmp_path / p[1]).read_bytes() for p in build.PAGES}
-    mtimes = {p[1]: (tmp_path / p[1]).stat().st_mtime_ns for p in build.PAGES}
+    all_outputs = [p[1] for p in build.PAGES] + synced_names
+    before = {p: (tmp_path / p).read_bytes() for p in all_outputs}
+    mtimes = {p: (tmp_path / p).stat().st_mtime_ns for p in all_outputs}
     assert build.main(['--check']) == 0
-    assert mtimes == {p[1]: (tmp_path / p[1]).stat().st_mtime_ns for p in build.PAGES}
+    assert mtimes == {p: (tmp_path / p).stat().st_mtime_ns for p in all_outputs}
     assert build.main([]) == 0
-    assert before == {p[1]: (tmp_path / p[1]).read_bytes() for p in build.PAGES}
+    assert before == {p: (tmp_path / p).read_bytes() for p in all_outputs}
     # Git checkouts may use CRLF; semantic inputs and build fingerprints stay stable.
     for name in names:
         path = tmp_path / name
         path.write_bytes(path.read_text(encoding='utf-8').replace('\n', '\r\n').encode('utf-8'))
     assert build.main(['--check']) == 0
+    after_crlf = {p: (tmp_path / p).read_bytes() for p in all_outputs}
+    # Tampering with a synced explorer link triggers drift without writing files.
+    dlp_path = tmp_path / 'dlp-case.html'
+    dlp_orig = dlp_path.read_bytes()
+    dlp_path.write_text(dlp_path.read_text(encoding='utf-8').replace('ASML Automation Leadership', 'Tampered ASML'), encoding='utf-8')
+    dlp_tampered = dlp_path.read_bytes()
+    assert build.main(['--check']) == 1
+    assert dlp_path.read_bytes() == dlp_tampered
+    dlp_path.write_bytes(dlp_orig)
+    # Tampering with index.html updated date triggers drift without writing files.
+    index_path = tmp_path / 'index.html'
+    index_orig = index_path.read_bytes()
+    index_path.write_text(index_path.read_text(encoding='utf-8').replace(build.SITE_LAST_UPDATED, '1999-01-01', 1), encoding='utf-8')
+    index_tampered = index_path.read_bytes()
+    assert build.main(['--check']) == 1
+    assert index_path.read_bytes() == index_tampered
+    index_path.write_bytes(index_orig)
     source = tmp_path / build.PAGES[0][0]
     source.write_text(source.read_text(encoding='utf-8') + '\nAdditional source paragraph.\n', encoding='utf-8')
     assert build.main(['--check']) == 1
-    assert before == {p[1]: (tmp_path / p[1]).read_bytes() for p in build.PAGES}
+    assert after_crlf == {p: (tmp_path / p).read_bytes() for p in all_outputs}
     source.unlink()
     assert build.main([]) == 1
-    assert before == {p[1]: (tmp_path / p[1]).read_bytes() for p in build.PAGES}
+    assert after_crlf == {p: (tmp_path / p).read_bytes() for p in all_outputs}
+
+
+def test_repo_pages_match_build_check():
+    assert build.main(['--check']) == 0
+
+
+def test_stamp_public_updates_dates_in_copy(tmp_path):
+    target = tmp_path / 'index.html'
+    shutil.copyfile(ROOT / 'index.html', target)
+    assert build.main(['--stamp-public', str(target), '--date', '2028-05-19']) == 0
+    stamped = target.read_text(encoding='utf-8')
+    assert '© 2028 William Lu' in stamped
+    assert 'Last updated 2028-05-19' in stamped
+    assert '最後更新 2028-05-19' in stamped
 
 
 @pytest.mark.parametrize('source,output,zh', build.PAGES)

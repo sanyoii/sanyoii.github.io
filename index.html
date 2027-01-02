@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>William Lu — Senior QA Engineer / QA Lead | Product Quality, Automation &amp; RCA</title>
-<meta name="description" content="Senior QA Engineer / QA Lead: led six automation engineers on a remote ASML automation team, tested a centralized crypto exchange at BTSE, and spent nearly 13 years at Trend Micro in QA and sustaining engineering.">
+<meta name="description" content="Senior QA Engineer / QA Lead: led six remote Zealogics automation engineers supporting an ASML engagement, tested a centralized crypto exchange at BTSE, and spent nearly 13 years at Trend Micro in QA and sustaining engineering.">
 <meta property="og:title" content="William Lu — Senior QA Engineer / QA Lead | Product Quality, Automation &amp; RCA">
-<meta property="og:description" content="Senior QA Engineer / QA Lead: led six automation engineers on a remote ASML automation team, tested a centralized crypto exchange at BTSE, and spent nearly 13 years at Trend Micro in QA and sustaining engineering.">
+<meta property="og:description" content="Senior QA Engineer / QA Lead: led six remote Zealogics automation engineers supporting an ASML engagement, tested a centralized crypto exchange at BTSE, and spent nearly 13 years at Trend Micro in QA and sustaining engineering.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sanyoii.github.io/">
 <meta property="og:image" content="https://sanyoii.github.io/assets/og-card.png">
@@ -46,10 +46,7 @@
 
   body {
     margin: 0;
-    background:
-      radial-gradient(circle at 83% 8%, rgba(145, 181, 165, 0.08), transparent 27rem),
-      radial-gradient(circle at 10% 34%, rgba(73, 105, 118, 0.08), transparent 30rem),
-      var(--bg);
+    background: #0c151b;
     color: var(--ink);
     font-family: var(--sans);
     font-size: 17px;
@@ -61,18 +58,6 @@
   a { color: inherit; }
 
   img { max-width: 100%; display: block; }
-
-  /* film grain: breaks the flat digital surface. inline SVG turbulence,
-     no network request. the xmlns URL is a namespace, not a fetch. */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
 
   .wrap {
     width: 100%;
@@ -99,32 +84,87 @@
     top: 0;
     z-index: 40;
     border-bottom: 1px solid var(--rule);
-    background: rgba(9, 16, 22, 0.82);
-    backdrop-filter: blur(18px) saturate(130%);
+    background: #0c151b;
+    backdrop-filter: none;
   }
   .nav-inner {
-    min-height: 64px;
-    display: flex;
+    min-height: 70px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 28px;
+    gap: 16px;
   }
   .brand {
     font-family: var(--display);
     font-size: 1.08rem;
     letter-spacing: -0.02em;
     text-decoration: none;
+    justify-self: start;
+    white-space: nowrap;
   }
   .brand-mark { color: var(--accent); }
-  .nav-actions { display: flex; align-items: center; gap: 24px; }
-  .nav-links { display: flex; align-items: center; gap: 22px; }
-  .nav-links a {
-    color: var(--ink-dim);
-    font-size: 13px;
-    text-decoration: none;
-    transition: color 0.2s ease;
+  .nav-pill-wrap {
+    justify-self: center;
+    min-width: 0;
   }
-  .nav-links a:hover, .nav-links a:focus-visible { color: var(--ink); }
+  .nav-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: rgba(18, 32, 40, 0.9);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 4px;
+  }
+  .nav-links a {
+    color: #c5d0cc;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    padding: 6px 12px;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.16s ease, background-color 0.16s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible {
+    color: var(--ink);
+    background: rgba(145, 181, 165, 0.10);
+  }
+  .nav-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .nav-links a.is-active {
+    color: var(--ink);
+    background: rgba(145, 181, 165, 0.17);
+    font-weight: 600;
+  }
+  .nav-actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    border: 1px solid var(--accent-hair);
+    background: var(--accent-wash);
+    color: var(--accent-strong);
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  .nav-contact:hover, .nav-contact:focus-visible, .nav-contact.is-active {
+    background: rgba(145, 181, 165, 0.18);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .nav-contact:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* ---------- language toggle ---------- */
   .lang {
@@ -151,7 +191,7 @@
   /* ---------- shared section ---------- */
   section { border-top: 1px solid var(--rule); }
 
-  .sec-pad { padding: 112px 0 124px; }
+  .sec-pad { padding: 56px 0 64px; }
 
   h2 {
     font-family: var(--display);
@@ -163,39 +203,37 @@
   }
 
   h2.has-rule {
-    padding-top: 20px;
-    border-top: 1px solid var(--accent);
+    padding-top: 0;
+    border: 0;
     display: block;
-    max-width: 8.5em;
-    margin-bottom: 44px;
+    max-width: none;
+    font-size: 32px;
+    margin-bottom: 18px;
   }
 
   .sec-sub {
     color: var(--ink-dim);
-    max-width: 58ch;
-    margin: 0 0 56px;
+    max-width: 76ch;
+    margin: 0 0 20px;
   }
 
-  h2.has-rule + .sec-sub { margin-top: -30px; }
+  h2.has-rule + .sec-sub { margin-top: 0; }
 
-  /* ---------- hero: asymmetric split ---------- */
-  .hero { padding-top: 72px; padding-bottom: 88px; }
+  /* ---------- hero ---------- */
+  .hero { padding-top: 40px; padding-bottom: 0; }
 
   .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
-    gap: clamp(42px, 7vw, 92px);
-    align-items: center;
-    margin-bottom: 34px;
+    display: block;
+    margin-bottom: 16px;
   }
 
   .eyebrow {
     font-family: var(--mono);
-    font-size: 12.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--accent);
-    margin: 0 0 20px;
+    margin: 0 0 14px;
   }
 
   h1 {
@@ -206,6 +244,12 @@
     font-weight: 500;
     margin: 0 0 18px;
   }
+  .hero h1 {
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    margin-bottom: 12px;
+  }
 
   .role {
     font-size: clamp(1.05rem, 2.4vw, 1.3rem);
@@ -214,6 +258,7 @@
     color: var(--ink-dim);
     margin: 0 0 30px;
   }
+  .hero .role { margin-bottom: 12px; font-size: 17px; }
 
   .tagline {
     font-family: var(--display);
@@ -225,55 +270,17 @@
     margin: 0;
     text-wrap: pretty;
   }
-  /* CJK balances rather than fills. `ch` is the width of "0", so it under-
-     measures CJK by half: size the Chinese lines in em, and step the display
-     size down so the two lines break on the comma, not mid-phrase. */
-  /* balance optimizes for equal line length and ignores punctuation, which
-     lands the break mid-phrase. fill instead, with the measure set so line
-     one runs out just after the comma. */
   html[lang^="zh"] .tagline {
     font-size: clamp(1.4rem, 4vw, 2.15rem);
     max-width: 17.6em;
     text-wrap: normal;
   }
-  .tagline::after {
-    content: "";
-    display: block;
-    width: 88px;
-    height: 1px;
-    background: var(--accent);
-    margin-top: 22px;
-  }
-
-  /* the numbers get their own mass on the right, not a row under the copy */
-  .stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px 22px;
-    background:
-      linear-gradient(145deg, rgba(145, 181, 165, 0.08), transparent 58%),
-      var(--bg-2);
-    border: 1px solid var(--accent-hair);
-    border-radius: 24px 24px 6px 24px;
-    padding: 30px;
-    box-shadow: 0 28px 70px rgba(0, 13, 20, 0.26), inset 0 1px rgba(255,255,255,0.03);
-  }
-  .stat-n {
-    display: block;
-    font-family: var(--mono);
-    font-variant-numeric: tabular-nums;
-    font-size: clamp(1.7rem, 3.2vw, 2.3rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--accent-strong);
-  }
-  .stat-l {
-    display: block;
-    margin-top: 10px;
-    font-size: 14px;
-    line-height: 1.4;
-    color: var(--ink-dim);
-    text-wrap: balance;
+  .hero .tagline, html[lang^="zh"] .hero .tagline {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 72ch;
+    letter-spacing: 0;
   }
 
   .avail {
@@ -285,11 +292,17 @@
     max-width: 72ch;
     margin: 0 0 26px;
   }
-  /* same `ch` problem here: measure the Chinese line in em so it sets in two
-     lines instead of one full-width strip. */
   html[lang^="zh"] .avail { max-width: 40em; }
+  .hero .avail {
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+    font-size: 13px;
+    max-width: 76ch;
+  }
 
   .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero .ctas { margin-top: 0; }
 
   .btn {
     display: inline-block;
@@ -308,62 +321,6 @@
   .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .btn:active { transform: translateY(1px); }
 
-  /* ---------- evidence: public case studies and resume ---------- */
-  .evidence-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-  .evidence-featured { grid-column: 1 / -1; }
-  .evidence-card.evidence-featured { border-color: var(--accent); min-height: 0; }
-  .evidence-featured .evidence-copy { max-width: 68ch; }
-  .resume-entry { margin: -24px 0 32px; }
-  .resume-entry a { display: inline-flex; align-items: center; min-height: 44px; }
-  .full-notes a { display: block; padding: 20px 24px; border-left: 2px solid var(--accent); background: var(--bg-2); font-size: 14px; line-height: 1.7; text-underline-offset: 4px; }
-  .experiments { margin-top: 44px; }
-  .experiments > summary { cursor: pointer; padding: 20px 0; font-size: 1.2rem; color: var(--ink); }
-  .experiments > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-  .experiment-overview { color: var(--ink-dim); max-width: 68ch; margin-bottom: 24px; }
-  .experiment-overview li + li { margin-top: 10px; }
-  .evidence-card {
-    display: flex;
-    min-height: 250px;
-    flex-direction: column;
-    padding: 28px;
-    color: var(--ink);
-    text-decoration: none;
-    background: linear-gradient(155deg, rgba(145, 181, 165, 0.055), transparent 58%), var(--bg-2);
-    border: 1px solid var(--rule);
-    border-radius: 4px 24px 4px 4px;
-    transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
-  }
-  .evidence-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-3px);
-  }
-  .evidence-card:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-  }
-  .evidence-kicker {
-    margin: 0 0 16px;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    text-transform: uppercase;
-  }
-  .evidence-title {
-    margin: 0 0 14px;
-    font-size: clamp(1.25rem, 2.3vw, 1.55rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-  .evidence-copy {
-    margin: 0;
-    color: var(--ink-dim);
-    max-width: 48ch;
-  }
   .evidence-link {
     margin-top: auto;
     padding-top: 24px;
@@ -388,21 +345,11 @@
     flex-direction: column;
     gap: 22px;
   }
-  .cell-a { grid-column: span 7; }
-  .cell-b { grid-column: span 5; }
-  /* the third cell has no screenshot, so it earns its variation from a
-     brand-tinted wash instead of sitting there as a third gray box */
   .cell-c {
     grid-column: span 12;
     background:
       linear-gradient(155deg, var(--accent-wash), rgba(232, 133, 63, 0.015) 62%),
       var(--bg-2);
-  }
-  .cell-c-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
-    gap: 44px;
-    align-items: start;
   }
   .cell-wide-inner {
     display: grid;
@@ -420,6 +367,7 @@
     transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .cell:hover .work-shot img { transform: scale(1.025); }
+  .work-shot--dashboard img { aspect-ratio: 16 / 10; }
 
   .work-title {
     font-size: 1.4rem;
@@ -428,9 +376,6 @@
     margin: 0 0 4px;
   }
   .work-sub { color: var(--accent); font-size: 14px; margin: 0; }
-
-  /* the problem line is bright and larger, the approach line is body copy.
-     the size step carries the structure, so the labels are gone. */
   .work-lead {
     margin: 0 0 14px;
     font-size: 1.08rem;
@@ -441,8 +386,7 @@
   }
   .work-lead--gap { margin-top: 22px; }
   .work-body { margin: 0; color: var(--ink-dim); max-width: 52ch; }
-  #cex-lab, #btse-evidence, #support-evidence, #asml-evidence, #quality-gate { scroll-margin-top: 100px; }
-  .review-paths { margin: 0 0 28px; line-height: 1.8; color: var(--ink-dim); }
+  #evidence, #work, #capabilities, #contact, #cex-lab, #btse-evidence, #support-evidence, #asml-evidence, #quality-gate { scroll-margin-top: 100px; }
 
   .tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .tag {
@@ -455,17 +399,6 @@
     padding: 4px 10px;
   }
 
-  .fork {
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--ink-dim);
-    border-left: 2px solid var(--rule);
-    padding-left: 14px;
-    margin: 0 0 20px;
-  }
-
-  .cell-body { display: flex; flex-direction: column; gap: 22px; }
-
   /* ---------- timeline: spine ---------- */
   .rail {
     list-style: none;
@@ -475,7 +408,6 @@
   }
   .rail li { position: relative; padding-bottom: 36px; }
   .rail li:last-child { padding-bottom: 0; }
-  /* a tick on the spine, marking a point in time. not a decorative dot. */
   .rail li::before {
     content: "";
     position: absolute;
@@ -517,7 +449,6 @@
     color: var(--ink-dim);
     font-size: 15px;
   }
-  .work-shot--dashboard img { aspect-ratio: 16 / 10; }
   .edu + .edu {
     margin-top: 12px;
   }
@@ -614,85 +545,147 @@
   .foot p { margin: 0; }
 
   /* ---------- entrance ---------- */
-  /* only hide when JS is available to reveal it again */
-  .js .fade { opacity: 0; transform: translateY(14px); }
-  .js .fade.in {
-    opacity: 1;
-    transform: none;
-    transition: opacity 0.6s ease, transform 0.6s ease;
-    transition-delay: var(--d, 0s);
-  }
+  .js .fade, .js .fade.in { opacity: 1; transform: none; transition: none; }
 
-  /* hero elements are all in view on load, so cascade them instead of
-     landing everything at once. scroll-triggered fades keep no delay. */
-  .js .hero h1.in       { --d: 0.06s; }
-  .js .hero .role.in    { --d: 0.12s; }
-  .js .hero .tagline.in { --d: 0.18s; }
-  .js .hero .stats.in   { --d: 0.24s; }
-  .js .hero .avail.in   { --d: 0.30s; }
-  .js .hero .ctas.in    { --d: 0.36s; }
+  /* ---------- cases and leadership banner ---------- */
+  .hcases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .hcase { background: rgba(16, 25, 34, 0.72); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; }
+  .hcase h3 { font-size: 20px; line-height: 1.3; margin: 2px 0; }
+  .hc-n { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 0; }
+  .hc-res { background: var(--accent-wash); border: 1px solid var(--accent-hair); border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.5; margin: 0 0 10px; }
+  .hc-res b { font-size: 22px; color: var(--accent-strong); margin-right: 4px; }
+  .hc-b { font-size: 14px; line-height: 1.7; color: var(--ink-dim); margin: 0 0 10px; }
+  .hc-l { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .hc-l a, .lead-ban a { color: var(--accent-strong); text-underline-offset: 4px; font-size: 14px; display: inline-flex; align-items: center; min-height: 44px; }
+  .hcase a:focus-visible, .lead-ban a:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+  .lead-ban { margin-top: 20px; background: #173a4a; border: 1px solid var(--accent-hair); border-radius: 12px; padding: 18px 24px; }
+  .lb-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .lead-ban h3 { margin: 0; font-size: 22px; }
+  .lead-ban .lb-read { background: var(--ink); color: #0b1a22; font-weight: 700; padding: 0 18px; border-radius: 6px; text-decoration: none; }
+  .lb-list { list-style: none; padding: 0; margin: 10px 0 0; }
+  .lb-list li { font-size: 15px; line-height: 1.5; padding: 4px 0; border-top: 1px solid rgba(237, 241, 237, .14); }
+  .lb-list li a { margin-left: 6px; }
+  .who { display: inline-block; font-size: 11px; font-weight: 700; color: #0b1a22; background: var(--accent-strong); border-radius: 4px; padding: 0 6px; margin-right: 6px; vertical-align: 1px; }
+
+  /* ---------- Wave 1: dual resume split CTAs, role paths, core principles, advisory ---------- */
+  #advisory { scroll-margin-top: 100px; }
+  .btn-group { display: inline-flex; align-items: stretch; }
+  .btn-group .btn-group-main { border-radius: 3px 0 0 14px; padding: 13px 20px; }
+  .btn-group .btn-group-pdf { border-radius: 0 14px 3px 0; border-left: 0; padding: 13px 14px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--accent-strong); background: var(--accent-wash); display: inline-flex; align-items: center; }
+  .btn-group .btn-group-pdf:hover { background: rgba(145, 181, 165, 0.16); border-color: var(--ink-faint); }
+  .role-paths { position: relative; margin-top: 22px; padding-bottom: 10px; }
+  .role-paths-kicker { margin: 0 0 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+  .role-paths-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .role-path { background: #122028; border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+  .role-path--advisory { border-color: var(--accent-hair); }
+  .rp-h { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  .rp-links { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-faint); }
+  .rp-links a { color: var(--accent-strong); text-decoration: none; text-underline-offset: 3px; white-space: nowrap; }
+  .rp-links a:hover { text-decoration: underline; }
+  .rp-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hcase .hc-t { font-size: 13px; font-weight: 600; color: var(--accent); margin: 2px 0 10px; }
+  .hc-q { font-size: 14px; line-height: 1.55; color: var(--ink); background: rgba(145, 181, 165, 0.06); border-left: 2px solid var(--accent); border-radius: 0 6px 6px 0; padding: 7px 10px; margin: 0 0 12px; }
+  .hc-pre { font-weight: 600; color: var(--accent-strong); margin-right: 3px; }
+  html[lang^="zh"] .hero .tagline { max-width: 38em; }
+  html[lang^="zh"] .hero .avail { max-width: 56em; }
+  html[lang^="zh"] .contact-line { max-width: 22em; text-wrap: pretty; }
+  .principles { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  .principles-kicker { margin: 0 0 14px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+  .principles-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .principle { border-left: 2px solid var(--accent); padding-left: 14px; min-width: 0; }
+  .principle h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  .principle p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-dim); }
+  .work-updated { margin: -10px 0 22px; font-family: var(--mono); font-size: 12px; color: var(--ink-faint); }
+  .advisory-eyebrow { margin: 0 0 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .advisory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .adv-card { background: #122028; border: 1px solid var(--rule); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .adv-num { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .08em; }
+  .adv-card h3 { margin: 0; font-size: 17px; line-height: 1.35; color: var(--ink); }
+  .adv-card p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink-dim); }
+  .advisory-note { margin: 0; padding: 12px 16px; border-left: 2px solid var(--accent); background: #122028; border-radius: 0 8px 8px 0; font-size: 13.5px; color: var(--ink-dim); }
 
   /* ---------- responsive ---------- */
   @media (max-width: 980px) {
-    .cell-a, .cell-b { grid-column: span 12; }
     .kit-1, .kit-2, .kit-3, .kit-4, .kit-5 { grid-column: span 12; }
   }
 
+  @media (max-width: 900px) {
+    .hcases { grid-template-columns: 1fr; }
+  }
+
   @media (max-width: 860px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 34px; align-items: start; }
-    .cell-c-inner, .cell-wide-inner { grid-template-columns: 1fr; gap: 26px; }
-    .evidence-grid { grid-template-columns: 1fr; }
-    .evidence-card { min-height: 0; }
+    .cell-wide-inner { grid-template-columns: 1fr; gap: 26px; }
     .reach { grid-template-columns: 1fr; gap: 0; }
     .reach-a { padding-bottom: 24px; }
     .reach-a + .reach-a { border-top: 1px solid var(--rule); padding-top: 24px; }
+    .advisory-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 899px) {
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .nav-links a { font-size: 13.5px; padding: 5px 9px; }
+    .nav-contact { padding: 5px 11px; font-size: 13px; }
+    .nav-actions { gap: 8px; flex-shrink: 0; }
+  }
+
+  @media (max-width: 760px) {
+    .hero { padding-top: 24px; }
+    .hero h1 { font-size: 38px; }
+    .hero .role { font-size: 15px; }
+    .hero .tagline, html[lang^="zh"] .hero .tagline { font-size: 15px; }
+    .sec-pad { padding: 32px 0 40px; }
+    h2.has-rule { font-size: 28px; }
+    .role-paths { margin-top: 12px; padding-bottom: 0; }
+    .role-paths::after { content: ""; position: absolute; right: 0; top: 22px; bottom: 0; width: 28px; pointer-events: none; background: linear-gradient(to right, transparent, #0c151b); }
+    .role-paths-kicker { margin-bottom: 6px; font-size: 10.5px; }
+    .role-paths-grid { display: flex; overflow-x: auto; gap: 10px; scroll-snap-type: x proximity; padding-bottom: 4px; padding-right: 20px; -webkit-overflow-scrolling: touch; }
+    .role-path { flex: 0 0 268px; padding: 9px 11px; scroll-snap-align: start; }
+    .rp-h { margin-bottom: 3px; font-size: 13px; }
+    .rp-links { font-size: 12px; line-height: 1.45; }
+    #evidence.sec-pad { padding-top: 18px; }
+    #evidence h2.has-rule { margin-bottom: 10px; }
+    #evidence .sec-sub { margin-bottom: 14px; font-size: 14px; line-height: 1.5; }
+    .principles-grid { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  @media (max-width: 740px) {
+    .nav-inner { min-height: 0; display: grid; grid-template-columns: auto 1fr; row-gap: 6px; column-gap: 10px; padding-top: 7px; padding-bottom: 7px; }
+    .brand { grid-column: 1; grid-row: 1; }
+    .nav-actions { grid-column: 2; grid-row: 1; justify-self: end; gap: 8px; }
+    .nav-pill-wrap { grid-column: 1 / -1; grid-row: 2; position: relative; min-width: 0; width: 100%; }
+    .nav-pill-wrap::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 28px; pointer-events: none; background: linear-gradient(to right, transparent, #0c151b); }
+    .nav-links { display: flex; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 3px 26px 3px 3px; gap: 2px; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { flex: 0 0 auto; font-size: 13px; padding: 5px 10px; min-height: 32px; display: inline-flex; align-items: center; }
+    .nav-contact { padding: 5px 11px; font-size: 13px; min-height: 34px; }
+    .lang { min-height: 34px; }
+    #evidence, #work, #advisory, #capabilities, #contact { scroll-margin-top: 108px; }
   }
 
   @media (max-width: 620px) {
     body { font-size: 16px; }
-    .wrap { padding: 0 20px; }
-    .hero { padding-top: 48px; padding-bottom: 64px; }
-    .sec-pad { padding: 68px 0; }
+    .wrap { padding-inline: 20px; }
     .cell { padding: 22px; }
     .kit { padding: 22px; }
     .ctas .btn { flex: 1 1 auto; text-align: center; }
-  }
-
-  /* short viewports (laptops, small phones): tighten the hero so the
-     availability line and the CTAs stay above the fold */
-  @media (max-height: 820px) {
-    .hero { padding-top: 44px; padding-bottom: 56px; }
-    .role { margin-bottom: 16px; }
-    .tagline::after { margin-top: 16px; }
-    .hero-grid { margin-bottom: 26px; }
-    .stats { padding: 18px; gap: 20px 20px; }
-  }
-
-  /* Phones: the stats panel is two rows here and the availability line
-     wraps to four, so the CTAs need more room reclaimed than the
-     short-screen rules above give back. */
-  @media (max-width: 620px) {
-    .hero { padding-top: 20px; }
-    /* first line shares the vertical band with the fixed lang toggle,
-       wrap before running under it */
-    .eyebrow { margin-bottom: 14px; max-width: 100%; letter-spacing: 0.08em; }
+    .eyebrow { max-width: 100%; letter-spacing: 0.08em; }
     h1 { margin-bottom: 12px; }
-    .role { margin-bottom: 16px; }
-    .tagline::after { margin-top: 14px; }
-    .hero-grid { gap: 16px; margin-bottom: 16px; }
-    .stats { padding: 16px; gap: 16px 18px; }
     .avail { margin-bottom: 12px; }
-    .nav-inner { gap: 12px; padding-top: 8px; padding-bottom: 8px; }
-    .nav-actions { margin-left: auto; gap: 14px; }
-    .nav-links { display: flex; gap: 14px; }
-    .nav-links a { display: none; min-height: 44px; align-items: center; }
-    .nav-links a[href="#evidence"], .nav-links a[href="#contact"] { display: inline-flex; }
-    .lang { min-height: 44px; }
-    .brand { font-size: 0; }
-    .brand-mark { font-size: 1.08rem; }
-    .ctas { display: grid; grid-template-columns: 1fr 1fr; }
+    .ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .ctas .btn-primary { grid-column: 1 / -1; }
     .ctas .btn { padding-left: 10px; padding-right: 10px; }
+    .ctas .btn-group { display: flex; min-width: 0; }
+    .ctas .btn-group .btn-group-main { flex: 1 1 auto; padding: 11px 6px; font-size: 13px; text-align: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .ctas .btn-group .btn-group-pdf { flex: 0 0 auto; padding: 11px 8px; font-size: 12px; }
+  }
+
+  @media (max-width: 600px) {
+    .lead-ban { padding: 16px; }
+  }
+
+  @media (max-width: 350px) {
+    .brand { font-size: 0; }
+    .brand-mark { font-size: 1.08rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -706,95 +699,19 @@
     .js .fade { opacity: 1; transform: none; }
     .reach-rule { transform: scaleX(1); }
   }
-
-/* Case-first portfolio refinement, 2026-09-21 */
-body { background: #0c151b; }
-body::before, body::after { display: none; }
-.site-nav { background: #0c151b; backdrop-filter: none; }
-.hero { padding-top: 40px; padding-bottom: 0; }
-.hero-grid { display: block; margin-bottom: 16px; }
-.hero h1 { font-size: 48px; line-height: 1.1; letter-spacing: -.025em; margin-bottom: 12px; }
-.hero .eyebrow { margin-bottom: 14px; font-size: 11px; }
-.hero .role { margin-bottom: 12px; font-size: 17px; }
-.hero .tagline, html[lang^="zh"] .hero .tagline { font-family: var(--sans); font-size: 17px; line-height: 1.65; max-width: 72ch; letter-spacing: 0; }
-.hero .tagline::after { display: none; }
-.hero .avail { margin: 0 0 18px; padding: 0; border: 0; font-size: 13px; max-width: 76ch; }
-.hero .ctas { margin-top: 0; }
-.experience-strip { display: flex; justify-content: space-between; gap: 18px; border-top: 1px solid var(--rule); margin-top: 28px; padding: 20px 0; font-size: 12px; color: var(--ink-dim); }
-.sec-pad { padding: 56px 0 64px; }
-h2.has-rule { border: 0; padding-top: 0; max-width: none; font-size: 32px; margin-bottom: 18px; }
-h2.has-rule + .sec-sub { margin-top: 0; }
-.sec-sub { max-width: 76ch; margin-bottom: 20px; }
-.resume-entry { margin: 0 0 20px; }
-.evidence-grid { display: block; }
-.evidence-card, .evidence-card.evidence-featured { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; column-gap: 32px; row-gap: 8px; padding: 26px 0; min-height: 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; box-shadow: none; transform: none; }
-.evidence-card:hover { background: #101d24; transform: none; }
-.evidence-kicker { display: none; }
-.evidence-title { grid-column: 1; grid-row: 1; margin: 0; font-size: 22px; line-height: 1.35; }
-.case-company { grid-column: 1; grid-row: 2; margin: 0; font-size: 12px; color: var(--accent); }
-.evidence-copy { grid-column: 2; grid-row: 1 / 3; margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink-dim); }
-.evidence-link { grid-column: 3; grid-row: 1 / 3; align-self: center; margin: 0; white-space: nowrap; }
-.full-notes { margin: 16px 0 0; font-size: 12px; color: var(--ink-dim); }
-.js .fade, .js .fade.in { opacity: 1; transform: none; transition: none; }
-@media(max-width:760px) {
- .hero { padding-top: 24px; }
- .hero h1 { font-size: 38px; }
- .hero .role { font-size: 15px; }
- .hero .tagline, html[lang^="zh"] .hero .tagline { font-size: 15px; }
- .experience-strip { flex-direction: column; gap: 6px; margin-top: 22px; padding: 16px 0; }
- .sec-pad { padding: 32px 0 40px; }
- .evidence-card, .evidence-card.evidence-featured { display: flex; gap: 10px; padding: 24px 0; }
- .evidence-title { font-size: 21px; }
- .evidence-link { align-self: flex-start; padding: 8px 0; }
- .evidence-copy { font-size: 14px; }
- h2.has-rule { font-size: 28px; }
-}
-
 </style>
 
 <script>document.documentElement.classList.add('js');</script>
 
 <script>
   try {
-    var l = localStorage.getItem('wl-lang');
+    var q = new URLSearchParams(location.search).get('lang');
+    var l = (q === 'zh' || q === 'en') ? q : localStorage.getItem('wl-lang');
+    if (q === 'zh' || q === 'en') localStorage.setItem('wl-lang', q);
     document.documentElement.setAttribute('lang', l === 'zh' ? 'zh-Hant' : 'en');
   } catch (e) {}
 </script>
-<style>
-    .review-banner { background:#233c36;color:#edf1ed;padding:10px 24px;font-size:13px; }
-    .review-banner a { color:inherit; }
-    .review-case { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;padding:28px 0;border-top:1px solid var(--rule); }
-    .review-case h3 { font-size:24px;line-height:1.4;margin:8px 0 0; }
-    .review-case p { font-size:15px;line-height:1.8; }
-    .review-case a { display:inline-flex;align-items:center;min-height:44px;color:var(--accent-strong);text-underline-offset:5px;font-size:14px; }
-    .review-links { display:flex;flex-wrap:wrap;gap:8px 24px; }
-    .review-case a:focus-visible { outline:2px solid var(--accent);outline-offset:4px; }
-    .impact-metrics { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 28px;padding:18px 20px;border:1px solid var(--rule);border-radius:10px;background:rgba(16,25,34,0.65);font-size:13px;line-height:1.5;color:var(--ink-dim); }
-    .impact-metrics span { display:block;padding-left:10px;border-left:2px solid var(--accent); }
-    @media(max-width:760px) { .review-case { grid-template-columns:1fr;gap:12px;padding:24px 0; } .review-case h3 { font-size:22px; } .impact-metrics { grid-template-columns:1fr;gap:10px;padding:14px 16px; } }
-
-    .hcases { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px; }
-    .hcase { background:rgba(16,25,34,0.72);border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:12px;padding:20px;display:flex;flex-direction:column; }
-    .hcase h3 { font-size:20px;line-height:1.3;margin:2px 0; }
-    .hc-n { font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin:0; }
-    .hc-t { color:var(--accent-strong);font-weight:600;font-size:15px;margin:0 0 10px; }
-    .hc-res { background:var(--accent-wash);border:1px solid var(--accent-hair);border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.5;margin:0 0 10px; }
-    .hc-res b { font-size:22px;color:var(--accent-strong);margin-right:4px; }
-    .hc-b { font-size:14px;line-height:1.7;color:var(--ink-dim);margin:0 0 10px; }
-    .hc-l { margin:auto 0 0;display:flex;flex-wrap:wrap;gap:4px 18px; }
-    .hc-l a, .lead-ban a { color:var(--accent-strong);text-underline-offset:4px;font-size:14px;display:inline-flex;align-items:center;min-height:44px; }
-    .hcase a:focus-visible, .lead-ban a:focus-visible { outline:2px solid var(--accent-strong);outline-offset:3px; }
-    .lead-ban { margin-top:20px;background:#173a4a;border:1px solid var(--accent-hair);border-radius:12px;padding:18px 24px; }
-    .lb-top { display:flex;justify-content:space-between;align-items:center;gap:16px; }
-    .lead-ban h3 { margin:0;font-size:22px; }
-    .lead-ban .lb-read { background:var(--ink);color:#0b1a22;font-weight:700;padding:0 18px;border-radius:6px;text-decoration:none; }
-    .lb-list { list-style:none;padding:0;margin:10px 0 0; }
-    .lb-list li { font-size:15px;line-height:1.5;padding:4px 0;border-top:1px solid rgba(237,241,237,.14); }
-    .lb-list li a { margin-left:6px; }
-    .who { display:inline-block;font-size:11px;font-weight:700;color:#0b1a22;background:var(--accent-strong);border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px; }
-    @media(max-width:900px) { .hcases { grid-template-columns:1fr; } }
-    @media(max-width:600px) { .lead-ban { padding:16px; } }
-    </style></head>
+</head>
 <body>
 
 <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳到主要內容">Skip to content</a>
@@ -802,14 +719,17 @@ h2.has-rule + .sec-sub { margin-top: 0; }
 <nav class="site-nav" aria-label="Primary navigation">
   <div class="wrap nav-inner">
     <a class="brand" href="#top" aria-label="William Lu home"><span class="brand-mark">W/</span> William Lu</a>
-    <div class="nav-actions">
+    <div class="nav-pill-wrap">
       <div class="nav-links">
         <a href="#evidence" data-en="Cases" data-zh="工作案例">Cases</a>
         <a href="how-i-lead-qa.html" data-en="How I lead QA" data-zh="帶隊方式">How I lead QA</a>
         <a href="#work" data-en="Projects" data-zh="個人專案">Projects</a>
+        <a href="#advisory" data-en="Advisory" data-zh="顧問諮詢">Advisory</a>
         <a href="#capabilities" data-en="Capabilities" data-zh="技能">Capabilities</a>
-        <a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
       </div>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-contact" href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
       <button class="lang" id="langBtn" type="button" aria-label="Switch language / 切換語言">
         <span id="langEn" class="on">EN</span><span class="sep">/</span><span id="langZh">中</span>
       </button>
@@ -831,8 +751,8 @@ h2.has-rule + .sec-sub { margin-top: 0; }
          data-zh="資深 QA 工程師／QA Lead">Senior QA Engineer / QA Lead</p>
 
       <p class="tagline fade"
-         data-en="I have 13+ years in software QA and sustaining engineering. I led six automation engineers on a remote automation team for ASML, and served as QA Leader and SEG (Sustain Engineering Group) Leader during nearly 13 years at Trend Micro."
-         data-zh="我有 13 年以上的軟體 QA 與產品維護工程經驗。曾為 ASML 帶領 6 位遠端自動化測試工程師；在 Trend Micro 將近 13 年間，擔任過 QA Leader 與 SEG（Sustain Engineering Group）Leader。">I have 13+ years in software QA and sustaining engineering. I led six automation engineers on a remote automation team for ASML, and served as QA Leader and SEG (Sustain Engineering Group) Leader during nearly 13 years at Trend Micro.</p>
+         data-en="I have 13+ years in software QA and sustaining engineering. I led six remote Zealogics automation engineers supporting an ASML engagement, and served as QA Leader and SEG (Sustain Engineering Group) Leader during nearly 13 years at Trend Micro."
+         data-zh="我有 13 年以上的軟體 QA 與產品維護工程經驗。曾帶領 6 位遠端自動化測試工程師（Zealogics），為客戶 ASML 執行自動化專案；在 Trend Micro 將近 13 年間，擔任過 QA Leader 與 SEG（Sustain Engineering Group）Leader。">I have 13+ years in software QA and sustaining engineering. I led six remote Zealogics automation engineers supporting an ASML engagement, and served as QA Leader and SEG (Sustain Engineering Group) Leader during nearly 13 years at Trend Micro.</p>
     </div>
 
   </div>
@@ -843,8 +763,43 @@ h2.has-rule + .sec-sub { margin-top: 0; }
 
   <div class="ctas fade">
     <a class="btn btn-primary" href="#evidence" data-en="Explore my QA cases" data-zh="查看工作案例">Explore my QA cases</a>
-    <a class="btn btn-ghost" href="resume.html" data-en="Read resume" data-zh="查看英文履歷">Read resume</a>
-    <a class="btn btn-ghost" href="assets/William-Lu-Public-QA-Resume.pdf" data-en="PDF resume" data-zh="PDF 履歷">PDF resume</a>
+    <span class="btn-group">
+      <a class="btn btn-ghost btn-group-main" href="resume-qa-lead.html" data-en="QA Lead resume" data-zh="QA Lead 履歷">QA Lead resume</a>
+      <a class="btn btn-ghost btn-group-pdf" href="assets/William-Lu-QA-Lead-Resume.pdf" aria-label="QA Lead resume PDF">PDF</a>
+    </span>
+    <span class="btn-group">
+      <a class="btn btn-ghost btn-group-main" href="resume.html" data-en="Senior QA resume" data-zh="資深 QA 履歷">Senior QA resume</a>
+      <a class="btn btn-ghost btn-group-pdf" href="assets/William-Lu-Public-QA-Resume.pdf" aria-label="Senior QA resume PDF">PDF</a>
+    </span>
+  </div>
+
+  <div class="role-paths fade" aria-label="Start by what you need">
+    <p class="role-paths-kicker" data-en="Start by what you need" data-zh="依你的需求快速進入">Start by what you need</p>
+    <div class="role-paths-grid">
+      <div class="role-path">
+        <p class="rp-h" data-en="Hiring a QA Lead?" data-zh="尋找 QA Lead？">Hiring a QA Lead?</p>
+        <p class="rp-links">
+          <a href="how-i-lead-qa.html" data-en="How I lead QA" data-zh="我怎麼帶 QA 團隊">How I lead QA</a> ·
+          <a href="asml-case.html" data-en="ASML case" data-zh="ASML 案例">ASML case</a> ·
+          <a href="resume-qa-lead.html" data-en="QA Lead resume" data-zh="QA Lead 履歷">QA Lead resume</a>
+        </p>
+      </div>
+      <div class="role-path">
+        <p class="rp-h" data-en="Hiring a Senior QA?" data-zh="尋找資深 QA？">Hiring a Senior QA?</p>
+        <p class="rp-links">
+          <a href="btse-case.html" data-en="BTSE case" data-zh="BTSE 案例">BTSE case</a> ·
+          <a href="#cex-lab" data-en="CEX Market Data Lab" data-zh="CEX 市場資料 Lab">CEX Market Data Lab</a> ·
+          <a href="test-status/" data-en="QA Decision Desk" data-zh="QA 決策儀表板">QA Decision Desk</a>
+        </p>
+      </div>
+      <div class="role-path role-path--advisory">
+        <p class="rp-h" data-en="Need a scoped QA audit?" data-zh="需要短期 QA 健檢或諮詢？">Need a scoped QA audit?</p>
+        <p class="rp-links">
+          <a href="#advisory" data-en="Advisory scope &amp; deliverables" data-zh="顧問諮詢範圍與交付">Advisory scope &amp; deliverables</a> ·
+          <a href="#quality-gate" data-en="Multi-Agent Quality Gate" data-zh="多 Agent 品質關卡">Multi-Agent Quality Gate</a>
+        </p>
+      </div>
+    </div>
   </div>
 
 </header>
@@ -856,8 +811,8 @@ h2.has-rule + .sec-sub { margin-top: 0; }
     <div class="wrap">
       <h2 class="fade has-rule" data-en="Selected cases" data-zh="工作案例">Selected cases</h2>
       <p class="sec-sub fade"
-         data-en="Choose a case for the role you are hiring: automation leadership, customer-site root-cause analysis, or exchange product quality. Each case explains my contribution and the result."
-         data-zh="這些案例說明我負責的工作、處理方法與結果，也保留尚未解決的問題和資料限制。">Choose a case for the role you are hiring: automation leadership, customer-site root-cause analysis, or exchange product quality. Each case explains my contribution and the result.</p>
+         data-en="Choose a case for the role you are hiring: automation leadership, live remote customer root-cause analysis, or exchange product quality. Each case explains my contribution and the result."
+         data-zh="這些案例說明我負責的工作、處理方法與結果，也保留尚未解決的問題和資料限制。">Choose a case for the role you are hiring: automation leadership, live remote customer root-cause analysis, or exchange product quality. Each case explains my contribution and the result.</p>
 
 
       <div class="hcases">
@@ -865,29 +820,47 @@ h2.has-rule + .sec-sub { margin-top: 0; }
           <p class="hc-n" data-en="Case 1 · 2023–2024" data-zh="案例 1 · 2023–2024">Case 1 · 2023–2024</p>
           <h3>ASML / Zealogics</h3>
           <p class="hc-t" data-en="Automation planning and team leadership" data-zh="自動化測試規劃與團隊帶領">Automation planning and team leadership</p>
-          <p class="hc-t" data-en="An incomplete reset could leave the next engineer unable to start." data-zh="重置沒做完，下一位工程師可能無法開始。">An incomplete reset could leave the next engineer unable to start.</p>
-          <p class="hc-res"><b>6</b> <span data-en="automation engineers led across three ASML HMI modules" data-zh="位自動化工程師，負責 3 個 ASML HMI 模組">automation engineers led across three ASML HMI modules</span></p>
+          <p class="hc-q" data-en="An incomplete reset could leave the next engineer unable to start." data-zh="重置沒做完，下一位工程師可能無法開始。">An incomplete reset could leave the next engineer unable to start.</p>
+          <p class="hc-res"><span class="hc-pre" data-en="Led" data-zh="帶領">Led</span> <b>6</b> <span data-en="automation engineers across three ASML HMI modules" data-zh="位自動化工程師，負責 3 個 ASML HMI 模組">automation engineers across three ASML HMI modules</span></p>
           <p class="hc-b" data-en="Designed the setup-to-reset lifecycle within the existing TestComplete architecture so the normal workflow could run unattended; the team implemented most of the code. Implemented a portion of test cases as Python automation scripts within the TestComplete framework and reviewed the team's code." data-zh="沿用既有 TestComplete 架構，規劃從環境設定到重置的完整流程，讓正常流程能自動跑完；多數程式由團隊完成。親自以 Python 在 TestComplete 框架中將部分 test case 實作為自動化腳本，並審查團隊程式碼。">Designed the setup-to-reset lifecycle within the existing TestComplete architecture so the normal workflow could run unattended; the team implemented most of the code. Implemented a portion of test cases as Python automation scripts within the TestComplete framework and reviewed the team's code.</p>
           <p class="hc-l"><a href="asml-case.html" data-en="Read ASML case →" data-zh="閱讀 ASML 案例 →">Read ASML case →</a></p>
         </article>
         <article class="hcase fade" id="support-evidence">
           <p class="hc-n" data-en="Case 2 · 2010–2023" data-zh="案例 2 · 2010–2023">Case 2 · 2010–2023</p>
           <h3>Trend Micro</h3>
-          <p class="hc-t" data-en="Enterprise QA, customer-site RCA and hotfix validation" data-zh="企業產品 QA、客戶現場問題追查與 hotfix 驗證">Enterprise QA, customer-site RCA and hotfix validation</p>
-          <p class="hc-t" data-en="Customers used to tell us when Chrome broke the upload block. I wrote a script that emailed us first." data-zh="以前是客戶告訴我們 Chrome 更新弄壞了上傳攔截。我寫了一支腳本，改由它先寄信通知我們。">Customers used to tell us when Chrome broke the upload block. I wrote a script that emailed us first.</p>
+          <p class="hc-t" data-en="Enterprise QA, live remote customer RCA and hotfix validation" data-zh="企業產品 QA、客戶遠端排查（RCA）與 hotfix 驗證">Enterprise QA, live remote customer RCA and hotfix validation</p>
+          <p class="hc-q" data-en="Customers used to tell us when Chrome broke the upload block. I wrote a script that emailed us first." data-zh="以前是客戶告訴我們 Chrome 更新弄壞了上傳攔截。我寫了一支腳本，改由它先寄信通知我們。">Customers used to tell us when Chrome broke the upload block. I wrote a script that emailed us first.</p>
           <p class="hc-res"><b>−20pp</b> <span data-en="first-month SEG-to-L2 missing-info returns after the DLP diagnostic guide (manager-reported)" data-zh="DLP 診斷指南上線首月，SEG 因缺件退回 L2 的比例（主管提供數據）">first-month SEG-to-L2 missing-info returns after the DLP diagnostic guide (manager-reported)</span></p>
-          <p class="hc-b" data-en="As SEG Leader, checked escalation evidence and assigned cases by priority, complexity, and workload. Took part in interviewing candidates during the DLP period (self-reported). Traced customer-site escalations to root cause and carried recurring patterns into regression coverage. Received internal SEG awards in 2019 and 2021." data-zh="擔任 SEG Leader 時，確認案件資料是否完整，再依優先順序、難度與工作量分派。DLP 時期也參與過面試新人（本人自述）。從客戶現場問題追到根因，並把反覆出現的問題納入回歸測試範圍。2019、2021 年獲公司內部 SEG 年度獎項。">As SEG Leader, checked escalation evidence and assigned cases by priority, complexity, and workload. Took part in interviewing candidates during the DLP period (self-reported). Traced customer-site escalations to root cause and carried recurring patterns into regression coverage. Received internal SEG awards in 2019 and 2021.</p>
+          <p class="hc-b" data-en="As SEG Leader, checked escalation evidence and assigned cases by priority, complexity, and workload. Took part in interviewing candidates during the DLP period (self-reported). Debugged customer escalations via live remote sessions to trace root cause (plus on-site support during external Beta deployments) and carried recurring patterns into regression coverage. Received internal SEG awards in 2019 and 2021." data-zh="擔任 SEG Leader 時，確認案件資料是否完整，再依優先順序、難度與工作量分派。DLP 時期也參與過面試新人（本人自述）。透過遠端會議與連線即時排查客戶升級問題並追查根因（外部 Beta 階段亦曾赴客戶現場支援），再把反覆出現的問題納入回歸測試範圍。2019、2021 年獲公司內部 SEG 年度獎項。">As SEG Leader, checked escalation evidence and assigned cases by priority, complexity, and workload. Took part in interviewing candidates during the DLP period (self-reported). Debugged customer escalations via live remote sessions to trace root cause (plus on-site support during external Beta deployments) and carried recurring patterns into regression coverage. Received internal SEG awards in 2019 and 2021.</p>
           <p class="hc-l"><a href="trend-support-case.html" data-en="Incident and support case →" data-zh="客戶事件處理案例 →">Incident and support case →</a> <a href="dlp-case.html" data-en="DLP compatibility and performance →" data-zh="DLP 相容性與效能案例 →">DLP compatibility and performance →</a></p>
         </article>
         <article class="hcase fade" id="btse-evidence">
           <p class="hc-n" data-en="Case 3 · 2024" data-zh="案例 3 · 2024">Case 3 · 2024</p>
           <h3>BTSE (Nogle)</h3>
           <p class="hc-t" data-en="CEX product quality" data-zh="中心化交易所產品品質">CEX product quality</p>
-          <p class="hc-res"><b>3</b> <span data-en="high-severity defects escalated across trading, commission, and conversion" data-zh="個高嚴重度缺陷，涵蓋交易、佣金與兌換流程">high-severity defects escalated across trading, commission, and conversion</span></p>
+          <p class="hc-res"><span class="hc-pre" data-en="Found &amp; escalated" data-zh="找到">Found &amp; escalated</span> <b>3</b> <span data-en="high-severity defects across trading, commission, and conversion" data-zh="個高嚴重度缺陷（交易／佣金／兌換）">high-severity defects across trading, commission, and conversion</span></p>
           <p class="hc-b" data-en="Tested wallet, referral, spot, futures, convert, fees, funding, liquidation, and KYC. The case also records what remained unresolved when I left." data-zh="測試錢包、推薦佣金、現貨、期貨、兌換、手續費、資金費用、強制平倉與 KYC。案例也記錄離職時仍未解決的問題。">Tested wallet, referral, spot, futures, convert, fees, funding, liquidation, and KYC. The case also records what remained unresolved when I left.</p>
           <p class="hc-l"><a href="btse-case.html" data-en="Read BTSE case →" data-zh="閱讀 BTSE 案例 →">Read BTSE case →</a></p>
         </article>
       </div>
+
+      <section class="principles fade" aria-label="Core QA principles">
+        <p class="principles-kicker" data-en="How I approach QA" data-zh="我的 3 條 QA 工作原則">How I approach QA</p>
+        <div class="principles-grid">
+          <div class="principle">
+            <h3 data-en="Evidence before sign-off" data-zh="有證據才放行">Evidence before sign-off</h3>
+            <p data-en="A passing status only counts with the tested revision, explicit scope, and traceable evidence. Anything untested stays marked Unknown." data-zh="測試通過必須綁定受測版本、明確範圍與可查紀錄；沒測到的邊界直接標為 Unknown，不靠印象推定完成。">A passing status only counts with the tested revision, explicit scope, and traceable evidence. Anything untested stays marked Unknown.</p>
+          </div>
+          <div class="principle">
+            <h3 data-en="Catch failures before customers do" data-zh="比客戶更早發現問題">Catch failures before customers do</h3>
+            <p data-en="Recurring customer incidents belong in automated checks and intake rules, not repeated manual firefighting." data-zh="反覆出現的客戶端問題要沉澱成自動化偵測與收件規則，而不是每次靠人手動救火。">Recurring customer incidents belong in automated checks and intake rules, not repeated manual firefighting.</p>
+          </div>
+          <div class="principle">
+            <h3 data-en="Clear ownership and honest limits" data-zh="權責分明、不誇大成果">Clear ownership and honest limits</h3>
+            <p data-en="Every case separates my direct contribution from team outcomes and states what remained unresolved or outside scope." data-zh="每份案例都把個人貢獻與團隊成果分開寫，也如實保留未解決項目與驗證限制。">Every case separates my direct contribution from team outcomes and states what remained unresolved or outside scope.</p>
+          </div>
+        </div>
+      </section>
 
       <section class="lead-ban fade" id="how-i-lead-qa" aria-labelledby="how-i-lead-qa-h">
         <div class="lb-top">
@@ -1026,6 +999,9 @@ h2.has-rule + .sec-sub { margin-top: 0; }
       <p class="sec-sub fade"
          data-en="I build tools around real constraints: traceable data, explicit guardrails, and workflows another person can verify."
          data-zh="這些作品包含程式、測試設計與執行紀錄，可查看各版本測了什麼，以及結果有哪些限制。">I build tools around real constraints: traceable data, explicit guardrails, and workflows another person can verify.</p>
+      <!-- BEGIN:GENERATED:WORK_UPDATED -->
+      <p class="work-updated fade" data-en="Last updated 2027-01-02" data-zh="最後更新 2027-01-02">Last updated 2027-01-02</p>
+      <!-- END:GENERATED:WORK_UPDATED -->
 
       <div class="bento">
 
@@ -1100,12 +1076,45 @@ h2.has-rule + .sec-sub { margin-top: 0; }
     </div>
   </section>
 
+  <!-- ============ ADVISORY ============ -->
+  <section class="sec-pad" id="advisory">
+    <div class="wrap">
+      <p class="advisory-eyebrow fade" data-en="Advisory &amp; consulting" data-zh="顧問與專案諮詢">Advisory &amp; consulting</p>
+      <h2 class="fade has-rule" data-en="Advisory &amp; scoped QA consulting" data-zh="顧問與短期 QA 專案諮詢">Advisory &amp; scoped QA consulting</h2>
+      <p class="sec-sub fade"
+         data-en="Alongside full-time remote QA / QA Lead roles, I take on short, clearly scoped engagements with concrete written deliverables."
+         data-zh="以全職遠端 QA／QA Lead 機會為主；在合作條件與時間允許下，亦承接範圍明確、交付具體的短期 QA 諮詢。">Alongside full-time remote QA / QA Lead roles, I take on short, clearly scoped engagements with concrete written deliverables.</p>
+
+      <div class="advisory-grid fade">
+        <article class="adv-card">
+          <span class="adv-num">01</span>
+          <h3 data-en="Release Quality Gate &amp; Evidence Review" data-zh="發布品質關卡與測試紀錄健檢">Release Quality Gate &amp; Evidence Review</h3>
+          <p data-en="Audit current release criteria, test reporting, and blind spots; deliver a prioritized gap list and ready-to-use exit-criteria checklist." data-zh="盤點現行上線標準、測試回報與漏測盲點，交付依風險排序的缺口清單與可直接套用的發布檢查表。">Audit current release criteria, test reporting, and blind spots; deliver a prioritized gap list and ready-to-use exit-criteria checklist.</p>
+        </article>
+        <article class="adv-card">
+          <span class="adv-num">02</span>
+          <h3 data-en="Test Automation Architecture &amp; Stabilization" data-zh="自動化測試架構與穩定性評估">Test Automation Architecture &amp; Stabilization</h3>
+          <p data-en="Review flaky suites, environment setup/reset workflows, and CI test boundaries; deliver a concrete stabilization plan without tool lock-in." data-zh="檢視不穩定測試套件、環境初始化／重置流程與 CI 邊界，交付不綁單一工具的穩定化改善方案。">Review flaky suites, environment setup/reset workflows, and CI test boundaries; deliver a concrete stabilization plan without tool lock-in.</p>
+        </article>
+        <article class="adv-card">
+          <span class="adv-num">03</span>
+          <h3 data-en="Escalation Triage &amp; RCA Intake Playbook" data-zh="客戶事件分流與 RCA 流程設計">Escalation Triage &amp; RCA Intake Playbook</h3>
+          <p data-en="Turn recurring support-to-engineering back-and-forth into diagnostic intake checklists and regression hooks." data-zh="把反覆退件的客服／工程跨部門問題排查，整理成可執行的診斷收件清單與回歸測試銜接規則。">Turn recurring support-to-engineering back-and-forth into diagnostic intake checklists and regression hooks.</p>
+        </article>
+      </div>
+
+      <p class="advisory-note fade"
+         data-en="Scoped engagements only; strict confidentiality and zero conflict with active employer boundaries."
+         data-zh="僅承接範圍明確之短期顧問或專案合作，嚴守保密與職務邊界。">Scoped engagements only; strict confidentiality and zero conflict with active employer boundaries.</p>
+    </div>
+  </section>
+
   <!-- ============ CONTACT ============ -->
   <section class="sec-pad" id="contact">
     <div class="wrap">
       <p class="contact-line fade"
-         data-en="Hiring for a QA or QA Lead role? Get in touch."
-         data-zh="徵求 QA 或 QA Lead 人才，歡迎與我聯絡。">Hiring for a QA or QA Lead role? Get in touch.</p>
+         data-en="Hiring for a QA / QA Lead role, or looking for scoped QA advisory? Get in touch."
+         data-zh="徵求全職 QA／QA Lead 人才，或有短期 QA 顧問諮詢需求，歡迎與我聯絡。">Hiring for a QA / QA Lead role, or looking for scoped QA advisory? Get in touch.</p>
 
       <div class="reach fade">
         <a class="reach-a" href="mailto:sanyoii@gmail.com">
@@ -1139,7 +1148,12 @@ h2.has-rule + .sec-sub { margin-top: 0; }
 
 <footer>
   <div class="wrap foot">
-    <p>© 2026 William Lu</p>
+    <!-- BEGIN:GENERATED:FOOTER_YEAR -->
+    <p>© 2027 William Lu</p>
+    <!-- END:GENERATED:FOOTER_YEAR -->
+    <!-- BEGIN:GENERATED:FOOTER_UPDATED -->
+    <p data-en="Last updated 2027-01-02" data-zh="最後更新 2027-01-02">Last updated 2027-01-02</p>
+    <!-- END:GENERATED:FOOTER_UPDATED -->
   </div>
 </footer>
 
@@ -1168,16 +1182,23 @@ h2.has-rule + .sec-sub { margin-top: 0; }
         : 'William Lu — Senior QA Engineer / QA Lead | Product Quality, Automation & RCA';
       var md = document.querySelector('meta[name="description"]');
       if (md) md.setAttribute('content', key === 'zh'
-        ? '資深 QA 工程師／QA Lead：曾為 ASML 帶領 6 位遠端自動化測試工程師，在 BTSE 測試中心化加密貨幣交易所，並在 Trend Micro 從事將近 13 年的 QA 與產品維護工程。'
-        : 'Senior QA Engineer / QA Lead: led six automation engineers on a remote ASML automation team, tested a centralized crypto exchange at BTSE, and spent nearly 13 years at Trend Micro in QA and sustaining engineering.');
+        ? '資深 QA 工程師／QA Lead：曾帶領 6 位遠端自動化測試工程師（Zealogics），為客戶 ASML 執行自動化專案，在 BTSE 測試中心化加密貨幣交易所，並在 Trend Micro 從事將近 13 年的 QA 與產品維護工程。'
+        : 'Senior QA Engineer / QA Lead: led six remote Zealogics automation engineers supporting an ASML engagement, tested a centralized crypto exchange at BTSE, and spent nearly 13 years at Trend Micro in QA and sustaining engineering.');
       enTab.className = key === 'en' ? 'on' : '';
       zhTab.className = key === 'zh' ? 'on' : '';
       btn.setAttribute('aria-label',
         key === 'en' ? 'Switch to Chinese / 切換為中文' : '切換為英文 / Switch to English');
     }
 
+    var qLang = null;
+    try { qLang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
     var saved;
-    try { saved = localStorage.getItem(STORE); } catch (e) { saved = null; }
+    if (qLang === 'zh' || qLang === 'en') {
+      saved = qLang;
+      try { localStorage.setItem(STORE, qLang); } catch (e) {}
+    } else {
+      try { saved = localStorage.getItem(STORE); } catch (e) { saved = null; }
+    }
     apply(saved === 'zh' ? 'zh' : 'en');
 
     btn.addEventListener('click', function () {
@@ -1204,6 +1225,55 @@ h2.has-rule + .sec-sub { margin-top: 0; }
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
 
     for (var m = 0; m < fades.length; m++) io.observe(fades[m]);
+  })();
+
+  (function () {
+    var ids = ['evidence', 'capabilities', 'work', 'advisory', 'contact'];
+    var pairs = [];
+    for (var i = 0; i < ids.length; i++) {
+      var section = document.getElementById(ids[i]);
+      var link = document.querySelector('.site-nav a[href="#' + ids[i] + '"]');
+      if (section && link) pairs.push({ section: section, link: link });
+    }
+    if (!pairs.length) return;
+
+    var current = null;
+    var ticking = false;
+
+    function updateActive() {
+      ticking = false;
+      var next = null;
+      var atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 4);
+      if (atBottom) {
+        next = pairs[pairs.length - 1].link;
+      } else {
+        for (var j = 0; j < pairs.length; j++) {
+          if (pairs[j].section.getBoundingClientRect().top <= 140) {
+            next = pairs[j].link;
+          }
+        }
+      }
+      if (next === current) return;
+      if (current) {
+        current.classList.remove('is-active');
+        current.removeAttribute('aria-current');
+      }
+      if (next) {
+        next.classList.add('is-active');
+        next.setAttribute('aria-current', 'location');
+      }
+      current = next;
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateActive);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateActive();
   })();
 </script>
 
